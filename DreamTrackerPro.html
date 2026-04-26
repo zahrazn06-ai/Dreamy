@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamTracker Pro – Ultimate Fancam & Concert Manager</title>
+<link rel="manifest" id="manifestLink">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg-primary:#faf9f7;--bg-secondary:#f5f3f0;--bg-tertiary:#ffffff;--text-primary:#2d2a26;--text-secondary:#6b6560;--text-muted:#9a9590;--accent-primary:#e8d5c4;--accent-secondary:#d4c4b0;--accent-tertiary:#c9b8a4;--border:#e5e2de;--shadow:rgba(45,42,38,.06);--success:#a8c5b5;--warning:#e8d4c4;--danger:#d4a8a8;--info:#b8d4e3;--glass-bg:rgba(255,255,255,.75);--glass-border:rgba(255,255,255,.35)}
+[data-theme="dark"]{--bg-primary:#1a1917;--bg-secondary:#252422;--bg-tertiary:#2d2b28;--text-primary:#f5f3f0;--text-secondary:#b8b3ad;--text-muted:#8a8580;--accent-primary:#5a5248;--accent-secondary:#6b6156;--accent-tertiary:#7c7164;--border:#3d3a36;--shadow:rgba(0,0,0,.35);--success:#5a7c6a;--warning:#8b6f5c;--danger:#8b5a5a;--info:#5a7c8b;--glass-bg:rgba(45,43,40,.8);--glass-border:rgba(255,255,255,.1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+.container{max-width:1600px;margin:0 auto;padding:0 24px}
+.glass{background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:0 8px 32px rgba(31,38,135,.07)}
+/* Header */
+.header{background:var(--glass-bg);border-bottom:1px solid var(--border);position:fixed;width:100%;top:0;z-index:1000;backdrop-filter:blur(20px)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:600;display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-icon{width:38px;height:38px;background:var(--accent-primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.nav-controls{display:flex;gap:8px;align-items:center}
+.world-clock{display:flex;gap:14px;margin-right:16px;padding:8px 14px;background:var(--bg-secondary);border-radius:10px;font-size:.82rem}
+.clock-item{text-align:center}
+.clock-time{font-weight:700;font-family:'Courier New',monospace;font-size:.88rem}
+.clock-city{font-size:.72rem;color:var(--text-muted)}
+.btn-icon{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;position:relative;font-size:.9rem}
+.btn-icon:hover{background:var(--accent-primary);color:var(--text-primary);transform:translateY(-2px)}
+.notif-badge{position:absolute;top:-4px;right:-4px;background:var(--danger);color:#fff;font-size:.62rem;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+/* Layout */
+.main{margin-top:76px;padding:28px 0;display:flex;gap:22px}
+.sidebar{width:275px;flex-shrink:0;position:sticky;top:96px;height:calc(100vh - 116px);overflow-y:auto}
+.content{flex:1;min-width:0}
+/* Cards */
+.card{background:var(--glass-bg);border-radius:18px;padding:22px;border:1px solid var(--border);box-shadow:0 4px 20px var(--shadow);transition:all .3s;margin-bottom:18px;backdrop-filter:blur(10px)}
+.card:hover{box-shadow:0 8px 30px var(--shadow)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.card-title{font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+/* Stats */
+.stat-card{text-align:center;padding:22px}
+.stat-value{font-size:1.9rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:4px}
+.stat-label{font-size:.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.8px}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 18px;border-radius:9px;border:none;font-family:inherit;font-weight:500;cursor:pointer;transition:all .25s;font-size:.88rem}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary{background:var(--text-primary);color:var(--bg-primary)}
+.btn-secondary{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border)}
+.btn-accent{background:var(--accent-primary);color:var(--text-primary)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-success{background:var(--success);color:var(--text-primary)}
+.btn-info{background:var(--info);color:var(--text-primary)}
+.btn-sm{padding:6px 12px;font-size:.82rem}
+.btn-xs{padding:3px 8px;font-size:.75rem;border-radius:6px}
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:8px;overflow-x:auto}
+.tab{padding:7px 15px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:all .25s;color:var(--text-secondary);font-weight:500;font-size:.87rem}
+.tab:hover{background:var(--bg-secondary);color:var(--text-primary)}
+.tab.active{background:var(--accent-primary);color:var(--text-primary)}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* Events */
+.event-card{background:var(--bg-secondary);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid var(--border);transition:all .25s;cursor:pointer}
+.event-card:hover{transform:translateX(6px);border-color:var(--accent-tertiary)}
+.event-card.selected{border-color:var(--accent-tertiary);background:var(--accent-primary)}
+.event-title{font-weight:600;font-size:1.05rem;margin-bottom:4px}
+.event-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--text-secondary)}
+.event-status{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:18px;font-size:.72rem;font-weight:600}
+.status-wishlist{background:var(--bg-secondary);color:var(--text-muted);border:1px solid var(--border)}
+.status-confirmed{background:var(--warning);color:var(--text-primary)}
+.status-completed{background:var(--success);color:var(--text-primary)}
+/* Checklist */
+.checklist{list-style:none}
+.checklist-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;transition:all .2s;cursor:pointer;margin-bottom:6px;background:var(--bg-secondary)}
+.checklist-item:hover{background:var(--accent-primary)}
+.checklist-item.completed{opacity:.6}
+.checklist-item.completed .checklist-text{text-decoration:line-through}
+.checklist-checkbox{width:20px;height:20px;border:2px solid var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;font-size:.75rem}
+.checklist-item.completed .checklist-checkbox{background:var(--success);border-color:var(--success);color:#fff}
+.checklist-actions{margin-left:auto;display:flex;gap:4px;opacity:0;transition:opacity .2s}
+.checklist-item:hover .checklist-actions{opacity:1}
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(5px);padding:20px;overflow-y:auto}
+.modal.active{display:flex}
+.modal-content{background:var(--bg-tertiary);border-radius:22px;padding:28px;max-width:580px;width:90%;max-height:90vh;overflow-y:auto;animation:modalIn .3s ease;position:relative}
+.modal-large{max-width:950px}
+.modal-xl{max-width:1200px}
+@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.4rem}
+.modal-close{width:34px;height:34px;border-radius:50%;border:none;background:var(--bg-secondary);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.modal-close:hover{background:var(--danger);color:#fff}
+/* Forms */
+.form-group{margin-bottom:14px}
+.form-label{display:block;margin-bottom:5px;font-weight:500;font-size:.88rem}
+.form-input,.form-select,.form-textarea{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:var(--bg-secondary);color:var(--text-primary);font-family:inherit;font-size:.9rem;transition:border-color .2s,box-shadow .2s}
+.form-textarea{min-height:75px;resize:vertical}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--accent-tertiary);box-shadow:0 0 0 3px var(--accent-primary)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Budget */
+.budget-bar{height:7px;background:var(--bg-secondary);border-radius:4px;overflow:hidden;margin-top:7px}
+.budget-progress{height:100%;background:var(--accent-tertiary);border-radius:4px;transition:width .5s ease}
+/* Toast */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--text-primary);color:var(--bg-primary);padding:14px 22px;border-radius:11px;box-shadow:0 10px 40px var(--shadow);display:flex;align-items:center;gap:10px;transform:translateX(420px);transition:transform .3s ease;z-index:3000;font-size:.9rem}
+.toast.show{transform:translateX(0)}
+/* Notification Panel */
+.notif-panel{position:fixed;top:74px;right:22px;width:350px;max-height:490px;background:var(--glass-bg);backdrop-filter:blur(20px);border-radius:15px;border:1px solid var(--border);box-shadow:0 10px 40px var(--shadow);z-index:1500;display:none;overflow:hidden}
+.notif-panel.active{display:block;animation:slideDown .3s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.notif-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.notif-list{max-height:400px;overflow-y:auto;padding:7px}
+.notif-item{padding:11px;border-radius:9px;margin-bottom:5px;background:var(--bg-secondary);cursor:pointer;transition:all .2s;display:flex;gap:10px;align-items:start}
+.notif-item:hover{background:var(--accent-primary)}
+.notif-item.unread{border-left:3px solid var(--accent-tertiary)}
+.notif-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-primary);flex-shrink:0;font-size:.85rem}
+/* Photo grid */
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px}
+.photo-item{position:relative;border-radius:10px;overflow:hidden;background:var(--bg-secondary);aspect-ratio:1}
+.photo-item img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.photo-item .photo-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .2s}
+.photo-item:hover .photo-overlay{opacity:1}
+.photo-meta{padding:6px 8px;font-size:.72rem;color:var(--text-secondary)}
+/* Video card */
+.video-card{background:var(--bg-secondary);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.video-embed{width:100%;aspect-ratio:16/9;border:none}
+.video-info{padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.video-link-card{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-secondary);border-radius:10px;margin-bottom:8px;cursor:pointer}
+.video-link-card:hover{background:var(--accent-primary)}
+.video-platform-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+/* Buddy */
+.buddy-card{display:flex;align-items:center;gap:10px;padding:14px;background:var(--bg-secondary);border-radius:11px;margin-bottom:9px}
+.buddy-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-primary);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+/* Timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:18px}
+.timeline-item::before{content:'';position:absolute;left:-24px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg-tertiary);border:3px solid var(--accent-tertiary)}
+.timeline-item.completed::before{background:var(--success);border-color:var(--success)}
+.timeline-date{font-size:.78rem;color:var(--text-muted);margin-bottom:3px}
+.timeline-title{font-weight:600;margin-bottom:3px}
+.timeline-desc{font-size:.82rem;color:var(--text-secondary)}
+/* Setlist */
+.setlist-item{display:flex;align-items:center;gap:10px;padding:9px 13px;background:var(--bg-secondary);border-radius:9px;margin-bottom:5px;cursor:pointer;transition:all .2s}
+.setlist-item:hover{background:var(--accent-primary)}
+.setlist-item.played{opacity:.5}
+.setlist-item.played .setlist-title{text-decoration:line-through}
+.setlist-num{width:26px;height:26px;border-radius:50%;background:var(--accent-primary);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600;flex-shrink:0}
+/* Drop zone */
+.drop-zone{border:2px dashed var(--border);border-radius:14px;padding:40px;text-align:center;transition:all .3s;cursor:pointer}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--accent-tertiary);background:var(--accent-primary)}
+/* Presale code */
+.presale-item{background:var(--bg-secondary);padding:11px 14px;border-radius:9px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border)}
+.code-value{font-family:monospace;font-size:1rem;letter-spacing:2px;filter:blur(4px);cursor:pointer;transition:filter .3s}
+.code-value:hover,.code-value.revealed{filter:blur(0)}
+/* Income item */
+.income-item{display:flex;justify-content:space-between;align-items:center;padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px;cursor:pointer;transition:all .2s}
+.income-item:hover{background:var(--accent-primary)}
+/* War */
+.war-countdown{background:linear-gradient(135deg,var(--danger),var(--warning));color:var(--text-primary);padding:22px;border-radius:14px;text-align:center;margin-bottom:14px}
+.war-timer{font-size:2.8rem;font-weight:700;font-family:'Courier New',monospace;letter-spacing:3px}
+/* Trip leg */
+.trip-leg{display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-secondary);border-radius:11px;margin-bottom:9px}
+.trip-leg-icon{width:38px;height:38px;border-radius:50%;background:var(--accent-primary);display:flex;align-items:center;justify-content:center}
+/* Toggle */
+.toggle-switch{width:46px;height:25px;background:var(--border);border-radius:13px;position:relative;cursor:pointer;transition:all .3s;flex-shrink:0}
+.toggle-switch.on{background:var(--success)}
+.toggle-switch::after{content:'';position:absolute;width:21px;height:21px;background:#fff;border-radius:50%;top:2px;left:2px;transition:all .3s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.toggle-switch.on::after{left:23px}
+/* Color picker */
+.color-picker{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.color-dot{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .2s}
+.color-dot:hover,.color-dot.sel{border-color:var(--text-primary);transform:scale(1.1)}
+/* Badge */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9px;font-size:.73rem;font-weight:600;background:var(--accent-primary)}
+/* Empty state */
+.empty-state{text-align:center;padding:40px 22px;color:var(--text-secondary)}
+.empty-state i{font-size:3.5rem;margin-bottom:14px;color:var(--accent-tertiary);opacity:.5;display:block}
+/* Confetti */
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4000}
+/* Currency bar */
+.currency-bar{display:flex;gap:10px;padding:8px 14px;background:var(--bg-secondary);border-radius:10px;font-size:.8rem;margin-bottom:4px;flex-wrap:wrap}
+.currency-rate{display:flex;align-items:center;gap:4px}
+.rate-live{color:var(--success);font-size:.7rem}
+/* Venue map */
+.venue-map{width:100%;height:280px;background:var(--bg-secondary);border-radius:11px;position:relative;overflow:hidden}
+.venue-seat{position:absolute;width:18px;height:18px;border-radius:3px;background:var(--accent-primary);cursor:pointer;transition:all .2s}
+.venue-seat:hover{background:var(--accent-tertiary);transform:scale(1.2)}
+.venue-seat.mine{background:var(--danger);border:2px solid #fff}
+/* SOS */
+.sos-button{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--danger),var(--warning));color:#fff;border:none;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;margin:0 auto;box-shadow:0 4px 20px rgba(212,168,168,.4);transition:all .3s;animation:pulse 2s infinite}
+.sos-button:hover{transform:scale(1.05)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(212,168,168,.7)}70%{box-shadow:0 0 0 10px rgba(212,168,168,0)}100%{box-shadow:0 0 0 0 rgba(212,168,168,0)}}
+/* Chart */
+.chart-bar-container{display:flex;align-items:flex-end;gap:7px;height:140px;padding:14px;background:var(--bg-secondary);border-radius:11px}
+.chart-bar{flex:1;background:var(--accent-tertiary);border-radius:4px 4px 0 0;transition:all .5s ease;position:relative;min-width:28px}
+.chart-bar:hover{background:var(--accent-secondary)}
+.chart-bar-label{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:.68rem;white-space:nowrap;color:var(--text-secondary)}
+.chart-bar-val{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:600}
+/* Star rating */
+.star-rating{display:flex;gap:4px;font-size:1.4rem;color:var(--accent-secondary);cursor:pointer}
+.star-rating .star.active{color:#e8c547}
+.star-rating .star:hover{color:#e8c547}
+/* Location indicator */
+.location-indicator{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--success);border-radius:8px;font-size:.8rem;color:var(--text-primary);margin-bottom:10px}
+/* Comparison table */
+.comp-table{width:100%;border-collapse:collapse}
+.comp-table th,.comp-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);font-size:.88rem}
+.comp-table th{background:var(--bg-secondary);font-weight:600}
+.comp-table tr:hover{background:var(--bg-secondary)}
+/* Item actions (hover show) */
+.item-actions{display:flex;gap:4px;opacity:0;transition:opacity .2s}
+.income-item:hover .item-actions,.presale-item:hover .item-actions,.buddy-card:hover .item-actions,.trip-leg:hover .item-actions,.video-link-card:hover .item-actions{opacity:1}
+/* Scrollbar */
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:var(--accent-secondary);border-radius:4px}
+/* Responsive */
+@media(max-width:1200px){.main{flex-direction:column}.sidebar{width:100%;position:static;height:auto}.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}.world-clock{display:none}.modal-content{padding:18px}}
+/* Queue timer */
+.queue-timer{font-size:2.4rem;font-weight:700;font-family:'Courier New',monospace;text-align:center}
+/* Progress ring */
+.progress-ring{position:relative;width:170px;height:170px}
+.progress-ring svg{transform:rotate(-90deg)}
+.progress-ring-bg{fill:none;stroke:var(--bg-secondary);stroke-width:11}
+.progress-ring-fill{fill:none;stroke:var(--accent-tertiary);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.progress-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.progress-pct{font-size:2.1rem;font-weight:700;font-family:'Playfair Display',serif}
+/* Memory */
+.memory-item{padding:14px;background:var(--bg-secondary);border-radius:11px;margin-bottom:10px;border-left:4px solid var(--accent-tertiary);cursor:pointer;transition:all .2s}
+.memory-item:hover{background:var(--accent-primary)}
+/* Map pin */
+.map-pin{position:absolute;width:15px;height:15px;background:var(--danger);border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:all .3s;z-index:5}
+.map-pin:hover{transform:scale(1.5)}
+.map-pin.visited{background:var(--success)}
+.map-pin.planned{background:var(--warning)}
+/* Weather */
+.weather-widget{background:linear-gradient(135deg,#b8d4e3,#a8c5b5);border-radius:14px;padding:18px}
+.weather-temp{font-size:2.8rem;font-weight:700}
+.outfit-rec{margin-top:10px;padding:10px;background:rgba(255,255,255,.3);border-radius:9px;font-size:.87rem}
+/* Notif setting */
+.notif-setting{display:flex;justify-content:space-between;align-items:center;padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px}
+/* Art. card */
+.artist-card{cursor:pointer;position:relative;overflow:hidden;border-top:4px solid var(--artist-color,var(--accent-tertiary))}
+/* Inline edit icon */
+.editable-field{display:flex;align-items:center;gap:6px}
+.editable-field .edit-hint{opacity:0;font-size:.72rem;color:var(--text-muted);transition:opacity .2s}
+.editable-field:hover .edit-hint{opacity:1}
+[contenteditable="true"]{border-bottom:2px dashed var(--accent-tertiary);cursor:text;padding:2px 4px;border-radius:3px}
+[contenteditable="true"]:hover{background:var(--accent-primary)}
+[contenteditable="true"]:focus{outline:none;border-bottom:2px solid var(--accent-tertiary);background:var(--bg-secondary)}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Notification Panel -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <span style="font-weight:600"><i class="fas fa-bell"></i> Notifications</span>
+    <button class="btn btn-xs btn-secondary" onclick="markAllRead()">Mark all read</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <nav class="nav">
+      <div class="logo" onclick="showDashboard()">
+        <div class="logo-icon"><i class="fas fa-star"></i></div>
+        <span>DreamTracker Pro</span>
+      </div>
+      <div class="world-clock" id="worldClock"></div>
+      <div class="nav-controls">
+        <button class="btn-icon" onclick="detectLocation()" title="Detect Location"><i class="fas fa-location-crosshairs"></i></button>
+        <button class="btn-icon" onclick="toggleNotifPanel()" title="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" id="notifBadge" style="display:none">0</span>
+        </button>
+        <button class="btn-icon" onclick="openWorldClockModal()" title="World Clock"><i class="fas fa-globe-americas"></i></button>
+        <button class="btn-icon" onclick="cycleCurrency()" title="Currency">
+          <i class="fas fa-coins"></i>
+        </button>
+        <button class="btn-icon" onclick="toggleTheme()" title="Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+        <button class="btn-icon" onclick="openModal('profileModal')" title="Profile"><i class="fas fa-user"></i></button>
+        <button class="btn-icon" onclick="downloadPWAFiles()" title="Download PWA files"><i class="fas fa-download"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><i class="fas fa-users"></i> My Groups</h3>
+        <button class="btn btn-sm btn-accent" onclick="openModal('addGroupModal')"><i class="fas fa-plus"></i></button>
+      </div>
+      <div id="sidebarGroups"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3 class="card-title"><i class="fas fa-clock"></i> Upcoming</h3></div>
+      <div id="sidebarCountdowns"></div>
+    </div>
+    <div class="card" style="background:linear-gradient(135deg,var(--success),var(--accent-primary))">
+      <div class="card-header"><h3 class="card-title"><i class="fas fa-piggy-bank"></i> Savings</h3></div>
+      <div style="text-align:center">
+        <div style="font-size:1.7rem;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:8px" id="sidebarSavings">$0</div>
+        <div id="currencyBadge" style="font-size:.78rem;color:var(--text-secondary);margin-bottom:8px"></div>
+        <button class="btn btn-sm" style="background:var(--bg-tertiary);width:100%" onclick="openModal('budgetModal')"><i class="fas fa-plus"></i> Manage</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h3></div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <button class="btn btn-sm btn-secondary" onclick="openModal('warRoomModal')"><i class="fas fa-crosshairs"></i> War Room</button>
+        <button class="btn btn-sm btn-secondary" onclick="openModal('visaModal')"><i class="fas fa-passport"></i> Visa & Docs</button>
+        <button class="btn btn-sm btn-secondary" onclick="openModal('buddyModal')"><i class="fas fa-user-friends"></i> Concert Buddies</button>
+        <button class="btn btn-sm btn-secondary" onclick="openModal('memoryModal')"><i class="fas fa-images"></i> Memory Vault</button>
+        <button class="btn btn-sm btn-secondary" onclick="openModal('mapModal')"><i class="fas fa-map-marked-alt"></i> World Map</button>
+        <button class="btn btn-sm btn-secondary" onclick="openStatsModal()"><i class="fas fa-chart-bar"></i> Analytics</button>
+        <button class="btn btn-sm btn-secondary" onclick="openModal('resaleModal')"><i class="fas fa-tags"></i> Resale Monitor</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Dashboard -->
+    <div id="dashboardView">
+      <div class="grid grid-4" style="margin-bottom:22px">
+        <div class="card stat-card"><div class="stat-value" id="statEvents">0</div><div class="stat-label">Total Events</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statDone">0</div><div class="stat-label">Completed</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statBudget">$0</div><div class="stat-label">Total Budget</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statSavings">$0</div><div class="stat-label">Savings</div></div>
+      </div>
+      <div style="margin-bottom:14px" id="locationBar"></div>
+      <div style="margin-bottom:14px" id="currencyRateBar"></div>
+      <div class="grid grid-3" style="margin-bottom:22px">
+        <div class="card" style="grid-column:span 2">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-cloud-sun"></i> Weather & Outfit Planner</h3>
+            <select class="form-select" style="width:auto" id="weatherCitySelect" onchange="renderWeather()">
+              <option value="jakarta">Jakarta</option><option value="seoul">Seoul</option>
+              <option value="tokyo">Tokyo</option><option value="singapore">Singapore</option>
+              <option value="monaco">Monaco</option>
+            </select>
+          </div>
+          <div id="weatherContainer"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="fas fa-brain"></i> AI Insights</h3></div>
+          <div id="aiInsights"></div>
+        </div>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:22px">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="fas fa-bullseye"></i> Progress to Dream Goal</h3></div>
+          <div style="display:flex;align-items:center;justify-content:center;padding:16px">
+            <div class="progress-ring">
+              <svg width="170" height="170">
+                <circle class="progress-ring-bg" cx="85" cy="85" r="72"></circle>
+                <circle class="progress-ring-fill" cx="85" cy="85" r="72" stroke-dasharray="452" stroke-dashoffset="350" id="progressCircle"></circle>
+              </svg>
+              <div class="progress-content">
+                <div class="progress-pct" id="progressPct">0%</div>
+                <div style="font-size:.82rem;color:var(--text-secondary)">Achieved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="fas fa-wallet"></i> Smart Budget</h3><button class="btn btn-sm btn-primary" onclick="openModal('budgetModal')">Manage</button></div>
+          <div style="font-size:1.8rem;font-weight:700;font-family:'Playfair Display',serif" id="availBudget">$0</div>
+          <p style="color:var(--text-secondary);margin:10px 0;font-size:.88rem">Available from total savings</p>
+          <div id="budgetBreakdown"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title"><i class="fas fa-users"></i> All Groups</h3></div>
+        <div class="grid grid-3" id="dashGroups"></div>
+      </div>
+    </div>
+
+    <!-- Group View -->
+    <div id="groupView" style="display:none">
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:14px">
+            <button class="btn btn-secondary" onclick="showDashboard()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem" id="groupTitle"></h2>
+          </div>
+          <div style="display:flex;gap:7px">
+            <button class="btn btn-secondary btn-sm" onclick="openEditGroupModal()"><i class="fas fa-edit"></i> Edit</button>
+            <button class="btn btn-accent btn-sm" onclick="openModal('addEventModal')"><i class="fas fa-plus"></i> Add Event</button>
+            <button class="btn btn-info btn-sm" onclick="openModal('warRoomModal')"><i class="fas fa-crosshairs"></i> War Room</button>
+          </div>
+        </div>
+        <div class="tabs" id="groupTabs">
+          <div class="tab active" onclick="switchTab(this,'tabEvents')">Events</div>
+          <div class="tab" onclick="switchTab(this,'tabPlanning')">Planning</div>
+          <div class="tab" onclick="switchTab(this,'tabTravel')">Travel</div>
+          <div class="tab" onclick="switchTab(this,'tabPacking')">Packing</div>
+          <div class="tab" onclick="switchTab(this,'tabSetlist')">Setlist</div>
+          <div class="tab" onclick="switchTab(this,'tabMedia')">Media</div>
+          <div class="tab" onclick="switchTab(this,'tabSafety')">Safety</div>
+          <div class="tab" onclick="switchTab(this,'tabTimeline')">Timeline</div>
+          <div class="tab" onclick="switchTab(this,'tabReview')">Review</div>
+          <div class="tab" onclick="switchTab(this,'tabBuddy')">Buddies</div>
+        </div>
+
+        <!-- Events Tab -->
+        <div id="tabEvents" class="tab-content active"><div id="groupEventsList"></div></div>
+
+        <!-- Planning Tab -->
+        <div id="tabPlanning" class="tab-content">
+          <div class="grid grid-2">
+            <div class="card"><h4 style="margin-bottom:14px;font-family:'Playfair Display',serif">Venue Info</h4><div id="venueDetails"><div class="empty-state"><i class="fas fa-map-marker-alt"></i><p>Select an event</p></div></div></div>
+            <div class="card"><h4 style="margin-bottom:14px;font-family:'Playfair Display',serif">Day Schedule</h4><div class="timeline" id="daySchedule"></div></div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-map"></i> Venue Floor Plan</h4><button class="btn btn-sm btn-secondary" onclick="addSeatMarker()">Mark My Seat</button></div>
+            <div class="venue-map" id="venueMap"><div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:var(--text-muted)"><i class="fas fa-map-marked-alt" style="font-size:2rem;display:block;margin-bottom:8px"></i>Click "Mark My Seat" to add your seat</div></div>
+          </div>
+        </div>
+
+        <!-- Travel Tab -->
+        <div id="tabTravel" class="tab-content">
+          <div class="grid grid-3">
+            <div class="card"><h4 style="margin-bottom:14px"><i class="fas fa-plane"></i> Flight</h4>
+              <div class="form-group"><label class="form-label">From</label><input class="form-input" id="tfFrom" placeholder="Jakarta (CGK)"></div>
+              <div class="form-group"><label class="form-label">To</label><input class="form-input" id="tfTo" placeholder="Seoul (ICN)"></div>
+              <div class="form-group"><label class="form-label">Price (USD)</label><input type="number" class="form-input" id="tfPrice" onchange="autoSaveTravelBudget()"></div>
+            </div>
+            <div class="card"><h4 style="margin-bottom:14px"><i class="fas fa-hotel"></i> Hotel</h4>
+              <div class="form-group"><label class="form-label">Hotel Name</label><input class="form-input" id="tfHotel"></div>
+              <div class="form-group"><label class="form-label">Nights</label><input type="number" class="form-input" id="tfNights" value="3" onchange="autoSaveTravelBudget()"></div>
+              <div class="form-group"><label class="form-label">Price/Night (USD)</label><input type="number" class="form-input" id="tfHotelPrice" onchange="autoSaveTravelBudget()"></div>
+            </div>
+            <div class="card"><h4 style="margin-bottom:14px"><i class="fas fa-utensils"></i> Meals</h4>
+              <div class="form-group"><label class="form-label">Daily Budget (USD)</label><input type="number" class="form-input" id="tfMealDay" onchange="autoSaveTravelBudget()"></div>
+              <div class="form-group"><label class="form-label">Days</label><input type="number" class="form-input" id="tfMealDays" value="5" onchange="autoSaveTravelBudget()"></div>
+              <div class="form-group"><label class="form-label">Total</label><div class="form-input" style="background:var(--accent-primary)" id="tfMealTotal">0</div></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-route"></i> Multi-Trip / Tour Mode</h4><button class="btn btn-sm btn-accent" onclick="openAddTripLegModal()"><i class="fas fa-plus"></i> Add Leg</button></div>
+            <div id="tripLegsContainer"></div>
+          </div>
+        </div>
+
+        <!-- Packing Tab -->
+        <div id="tabPacking" class="tab-content">
+          <div class="grid grid-2" id="packingGrid"></div>
+        </div>
+
+        <!-- Setlist Tab -->
+        <div id="tabSetlist" class="tab-content">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-music"></i> Live Setlist Tracker</h4><button class="btn btn-sm btn-accent" onclick="openAddSongModal()"><i class="fas fa-plus"></i> Add Song</button></div>
+              <div id="setlistContainer"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-compact-disc"></i> Playlist</h4></div>
+              <div id="playlistContainer"><div class="empty-state"><i class="fas fa-headphones"></i><p>Mark songs as played</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Media Tab (Photos + Videos) -->
+        <div id="tabMedia" class="tab-content">
+          <!-- Photos -->
+          <div class="card">
+            <div class="card-header">
+              <h4 style="font-family:'Playfair Display',serif"><i class="fas fa-images"></i> Photos (stored permanently)</h4>
+              <button class="btn btn-sm btn-accent" onclick="document.getElementById('photoInput').click()"><i class="fas fa-upload"></i> Upload Photos</button>
+            </div>
+            <div class="drop-zone" id="photoDropZone" onclick="document.getElementById('photoInput').click()" ondrop="handlePhotoDrop(event)" ondragover="e=>{e.preventDefault();document.getElementById('photoDropZone').classList.add('dragover')}" ondragleave="document.getElementById('photoDropZone').classList.remove('dragover')">
+              <i class="fas fa-cloud-upload-alt" style="font-size:2.5rem;color:var(--accent-tertiary);margin-bottom:12px;display:block"></i>
+              <p style="font-weight:600">Click or drag photos here</p>
+              <p style="font-size:.85rem;color:var(--text-secondary);margin-top:6px">Stored permanently in your device via IndexedDB</p>
+              <input type="file" id="photoInput" multiple accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+            </div>
+            <div class="photo-grid" id="photoGrid"></div>
+          </div>
+          <!-- Videos -->
+          <div class="card">
+            <div class="card-header">
+              <h4 style="font-family:'Playfair Display',serif"><i class="fas fa-video"></i> Video Links (YouTube / GDrive)</h4>
+              <button class="btn btn-sm btn-accent" onclick="openAddVideoModal()"><i class="fas fa-plus"></i> Add Video</button>
+            </div>
+            <div id="videoLinksContainer"></div>
+          </div>
+        </div>
+
+        <!-- Safety Tab -->
+        <div id="tabSafety" class="tab-content">
+          <div class="grid grid-2">
+            <div class="card" style="text-align:center">
+              <h4 style="margin-bottom:18px;font-family:'Playfair Display',serif"><i class="fas fa-exclamation-triangle"></i> Emergency SOS</h4>
+              <button class="sos-button" onclick="triggerSOS()"><i class="fas fa-phone-alt" style="font-size:1.8rem"></i><span>SOS</span></button>
+              <p style="margin-top:14px;color:var(--text-secondary);font-size:.83rem">Sends emergency alert with location</p>
+              <div style="margin-top:18px;text-align:left">
+                <div class="form-group"><label class="form-label">Emergency Contact</label><input class="form-input" id="eContact" placeholder="Name & Phone" onchange="saveEmergencyInfo()"></div>
+                <div class="form-group"><label class="form-label">Blood Type</label><input class="form-input" id="eBlood" placeholder="O+" onchange="saveEmergencyInfo()"></div>
+                <div class="form-group"><label class="form-label">Allergies</label><input class="form-input" id="eAllergies" placeholder="None" onchange="saveEmergencyInfo()"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:14px;font-family:'Playfair Display',serif"><i class="fas fa-hospital"></i> Nearby Facilities</h4>
+              <div id="nearbyFacilities"></div>
+              <h4 style="margin:18px 0 14px;font-family:'Playfair Display',serif"><i class="fas fa-flag"></i> Embassy Contacts</h4>
+              <div id="embassyContacts"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <div class="card-header">
+              <h4 style="font-family:'Playfair Display',serif"><i class="fas fa-mobile-alt"></i> Live Event Companion</h4>
+              <button class="btn btn-sm btn-secondary" id="offlineToggleBtn" onclick="toggleOffline()"><i class="fas fa-wifi"></i> Online</button>
+            </div>
+            <div class="grid grid-3">
+              <div class="card" style="background:var(--bg-secondary)">
+                <h5 style="margin-bottom:10px"><i class="fas fa-hourglass-half"></i> Queue Timer</h5>
+                <div class="queue-timer" id="queueTimer">00:00:00</div>
+                <div style="display:flex;gap:6px;margin-top:10px">
+                  <button class="btn btn-sm btn-primary" onclick="startQueue()">Start</button>
+                  <button class="btn btn-sm btn-secondary" onclick="stopQueue()">Stop</button>
+                  <button class="btn btn-sm btn-danger" onclick="resetQueue()">Reset</button>
+                </div>
+              </div>
+              <div class="card" style="background:var(--bg-secondary)">
+                <h5 style="margin-bottom:10px"><i class="fas fa-map-pin"></i> Meeting Point</h5>
+                <input class="form-input" id="meetingPoint" placeholder="Gate A, Near Starbucks" style="margin-bottom:8px">
+                <button class="btn btn-sm btn-accent" style="width:100%" onclick="shareMeeting()"><i class="fas fa-share-alt"></i> Share</button>
+              </div>
+              <div class="card" style="background:var(--bg-secondary)">
+                <h5 style="margin-bottom:10px"><i class="fas fa-info-circle"></i> Break Tip</h5>
+                <div style="text-align:center;padding:14px">
+                  <i class="fas fa-check-circle" style="font-size:1.8rem;color:var(--success);display:block;margin-bottom:7px"></i>
+                  <p style="font-size:.87rem">Current: <strong>Fast tempo</strong></p>
+                  <p style="font-size:.8rem;color:var(--text-muted)">Wait for ballad section</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Tab -->
+        <div id="tabTimeline" class="tab-content"><div class="timeline" id="groupTimeline"></div></div>
+
+        <!-- Review Tab -->
+        <div id="tabReview" class="tab-content">
+          <div class="grid grid-2">
+            <div class="card"><div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-star"></i> Rate Experience</h4></div><div id="reviewForm"><div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Select a completed event</p></div></div></div>
+            <div class="card"><div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-balance-scale"></i> Compare Events</h4></div><div id="comparisonContainer"></div></div>
+          </div>
+        </div>
+
+        <!-- Buddy Tab -->
+        <div id="tabBuddy" class="tab-content">
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-user-friends"></i> Concert Buddies</h4><button class="btn btn-sm btn-accent" onclick="openAddBuddyModal()"><i class="fas fa-plus"></i></button></div>
+              <div id="buddiesList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-calculator"></i> Split Bill</h4></div>
+              <div id="splitBill"></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:18px">
+            <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-heart"></i> Fan Projects</h4><button class="btn btn-sm btn-accent" onclick="openAddFanProjectModal()"><i class="fas fa-plus"></i> New</button></div>
+            <div id="fanProjects"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ MODALS ============ -->
+
+<!-- Generic Edit Modal -->
+<div class="modal" id="genericModal" onclick="if(event.target===this)closeModal('genericModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="gModalTitle">Edit</h3>
+      <button class="modal-close" onclick="closeModal('genericModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="gModalForm"></div>
+    <div style="display:flex;gap:10px;margin-top:18px">
+      <button class="btn btn-danger" id="gModalDelete" style="display:none"><i class="fas fa-trash"></i> Delete</button>
+      <button class="btn btn-primary" id="gModalSave" style="flex:1"><i class="fas fa-save"></i> Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
+  <div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title">My Profile</h3><button class="modal-close" onclick="closeModal('profileModal')"><i class="fas fa-times"></i></button></div>
+    <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="pName" placeholder="Your Name"></div>
+    <div class="form-group"><label class="form-label">Bio</label><input class="form-input" id="pBio" placeholder="About you..."></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Instagram</label><input class="form-input" id="pIG" placeholder="@username"></div>
+      <div class="form-group"><label class="form-label">Twitter/X</label><input class="form-input" id="pTW" placeholder="@username"></div>
+      <div class="form-group"><label class="form-label">TikTok</label><input class="form-input" id="pTT" placeholder="@username"></div>
+      <div class="form-group"><label class="form-label">YouTube</label><input class="form-input" id="pYT" placeholder="Channel"></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="saveProfile()">Save Profile</button>
+  </div>
+</div>
+
+<!-- Add / Edit Group Modal -->
+<div class="modal" id="addGroupModal" onclick="if(event.target===this)closeModal('addGroupModal')">
+  <div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title" id="groupModalTitle">Add Group</h3><button class="modal-close" onclick="closeModal('addGroupModal')"><i class="fas fa-times"></i></button></div>
+    <input type="hidden" id="editingGroupId">
+    <div class="form-group"><label class="form-label">Group / Artist Name</label><input class="form-input" id="gName" placeholder="e.g. ENHYPEN"></div>
+    <div class="form-group"><label class="form-label">Category</label>
+      <select class="form-select" id="gCategory">
+        <option value="kpop">K-Pop</option><option value="western">Western</option><option value="f1">Formula 1</option><option value="other">Other</option>
+      </select>
+    </div>
+    <div class="form-group"><label class="form-label">Icon (Emoji)</label><input class="form-input" id="gIcon" placeholder="🔥" maxlength="2"></div>
+    <div class="form-group"><label class="form-label">Color</label>
+      <div class="color-picker" id="groupColorPicker">
+        <div class="color-dot sel" style="background:#e8d5c4" onclick="pickColor(this,'#e8d5c4')"></div>
+        <div class="color-dot" style="background:#d4a8a8" onclick="pickColor(this,'#d4a8a8')"></div>
+        <div class="color-dot" style="background:#a8c5b5" onclick="pickColor(this,'#a8c5b5')"></div>
+        <div class="color-dot" style="background:#b8d4e3" onclick="pickColor(this,'#b8d4e3')"></div>
+        <div class="color-dot" style="background:#c9b8d4" onclick="pickColor(this,'#c9b8d4')"></div>
+        <div class="color-dot" style="background:#d4c4b0" onclick="pickColor(this,'#d4c4b0')"></div>
+        <input type="color" class="form-input" id="gColorCustom" style="width:50px;padding:2px" onchange="pickColorHex(this.value)">
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-danger" id="groupDeleteBtn" style="display:none" onclick="deleteCurrentGroup()"><i class="fas fa-trash"></i> Delete</button>
+      <button class="btn btn-primary" style="flex:1" onclick="saveGroup()"><i class="fas fa-save"></i> Save Group</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Event Modal -->
+<div class="modal" id="addEventModal" onclick="if(event.target===this)closeModal('addEventModal')">
+  <div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title" id="eventModalTitle">Add Event</h3><button class="modal-close" onclick="closeModal('addEventModal')"><i class="fas fa-times"></i></button></div>
+    <input type="hidden" id="editingEventId">
+    <div class="form-group"><label class="form-label">Event Name *</label><input class="form-input" id="eName" placeholder="e.g. World Tour 2027"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Date *</label><input type="date" class="form-input" id="eDate"></div>
+      <div class="form-group"><label class="form-label">Time</label><input type="time" class="form-input" id="eTime"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Venue</label><input class="form-input" id="eVenue" placeholder="Stadium name"></div>
+    <div class="form-group"><label class="form-label">City, Country</label><input class="form-input" id="eLocation" placeholder="Jakarta, Indonesia"></div>
+    <div class="form-group"><label class="form-label">Ticket Price (USD)</label><input type="number" class="form-input" id="eTicket" placeholder="0"></div>
+    <div class="form-group"><label class="form-label">Total Budget (USD)</label><input type="number" class="form-input" id="eBudget" placeholder="0"></div>
+    <div class="form-group"><label class="form-label">Status</label>
+      <select class="form-select" id="eStatus">
+        <option value="wishlist">Wishlist</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-danger" id="eventDeleteBtn" style="display:none" onclick="deleteCurrentEvent()"><i class="fas fa-trash"></i></button>
+      <button class="btn btn-primary" style="flex:1" onclick="saveEvent()"><i class="fas fa-save"></i> Save Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- Budget / Savings Modal -->
+<div class="modal" id="budgetModal" onclick="if(event.target===this)closeModal('budgetModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header"><h3 class="modal-title">Manage Savings</h3><button class="modal-close" onclick="closeModal('budgetModal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid grid-2" style="gap:22px">
+      <div>
+        <div style="padding:20px;background:linear-gradient(135deg,var(--success),var(--accent-primary));border-radius:14px;margin-bottom:18px">
+          <div style="font-size:1.8rem;font-weight:700;font-family:'Playfair Display',serif" id="bSavTotal">$0</div>
+          <div style="font-size:.85rem;color:var(--text-secondary);margin-top:4px">of <span id="bTarget">$50,000</span> target</div>
+          <div class="budget-bar" style="margin-top:10px"><div class="budget-progress" id="bBar" style="width:0%"></div></div>
+        </div>
+        <div class="form-group"><label class="form-label">Target Amount (USD)</label><input type="number" class="form-input" id="bTargetInput" onchange="updateTarget()"></div>
+        <h4 style="margin-bottom:12px;font-family:'Playfair Display',serif">Add Income</h4>
+        <div class="form-group"><label class="form-label">Source</label>
+          <select class="form-select" id="bSource">
+            <option value="salary">Salary</option><option value="bonus">Bonus/THR</option><option value="freelance">Freelance</option><option value="savings">Old Savings</option><option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Amount (USD)</label><input type="number" class="form-input" id="bAmount" placeholder="0"></div>
+        <button class="btn btn-primary" style="width:100%" onclick="addIncome()"><i class="fas fa-plus"></i> Add Income</button>
+      </div>
+      <div>
+        <h4 style="margin-bottom:12px;font-family:'Playfair Display',serif">Income History</h4>
+        <div id="incomeHistory" style="max-height:340px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- World Clock Modal -->
+<div class="modal" id="worldClockModal" onclick="if(event.target===this)closeModal('worldClockModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3 class="modal-title">World Clock</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-sm btn-accent" onclick="openAddClockModal()"><i class="fas fa-plus"></i> Add City</button>
+        <button class="modal-close" onclick="closeModal('worldClockModal')"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div id="fullClock" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px"></div>
+  </div>
+</div>
+
+<!-- War Room Modal -->
+<div class="modal" id="warRoomModal" onclick="if(event.target===this)closeModal('warRoomModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header"><h3 class="modal-title"><i class="fas fa-crosshairs"></i> War Room — Ticketing Center</h3><button class="modal-close" onclick="closeModal('warRoomModal')"><i class="fas fa-times"></i></button></div>
+    <div class="war-countdown"><div style="font-size:.88rem;margin-bottom:6px">NEXT PRESALE IN</div><div class="war-timer" id="warTimer">00:00:00:00</div></div>
+    <div class="grid grid-2" style="gap:18px">
+      <div>
+        <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-key"></i> Presale Code Vault</h4><button class="btn btn-sm btn-accent" onclick="openAddPresaleModal()"><i class="fas fa-plus"></i></button></div>
+        <div id="presaleCodes"></div>
+      </div>
+      <div>
+        <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-credit-card"></i> Payment Methods</h4><button class="btn btn-sm btn-accent" onclick="openAddPaymentModal()"><i class="fas fa-plus"></i></button></div>
+        <div id="paymentMethods"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-globe"></i> Platform Notes</h4><button class="btn btn-sm btn-accent" onclick="openAddPlatformModal()"><i class="fas fa-plus"></i></button></div>
+      <div id="platformNotes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Visa & Docs Modal -->
+<div class="modal" id="visaModal" onclick="if(event.target===this)closeModal('visaModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-passport"></i> Visa & Document Tracker</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddDocModal()"><i class="fas fa-plus"></i> Add Doc</button><button class="modal-close" onclick="closeModal('visaModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div class="grid grid-2" style="gap:18px">
+      <div><h4 style="margin-bottom:12px;font-family:'Playfair Display',serif">Documents</h4><div id="docList"></div></div>
+      <div>
+        <h4 style="margin-bottom:12px;font-family:'Playfair Display',serif">Vaccinations</h4>
+        <div id="vaccList"></div>
+        <button class="btn btn-sm btn-accent" style="margin-top:10px" onclick="openAddVaccModal()"><i class="fas fa-plus"></i> Add Vaccination</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Resale Modal -->
+<div class="modal" id="resaleModal" onclick="if(event.target===this)closeModal('resaleModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-tags"></i> Resale Market Monitor</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddResaleModal()"><i class="fas fa-plus"></i> Add Listing</button><button class="modal-close" onclick="closeModal('resaleModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div id="resaleTable"></div>
+    <div class="card" style="margin-top:18px">
+      <div class="card-header"><h4 style="font-family:'Playfair Display',serif"><i class="fas fa-shield-alt"></i> Scam Database</h4><button class="btn btn-sm btn-danger" onclick="openAddScamModal()"><i class="fas fa-plus"></i> Report Scam</button></div>
+      <div id="scamList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Memory Vault Modal -->
+<div class="modal" id="memoryModal" onclick="if(event.target===this)closeModal('memoryModal')">
+  <div class="modal-content modal-xl">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-images"></i> Memory Vault</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddMemoryModal()"><i class="fas fa-plus"></i> Add Memory</button><button class="modal-close" onclick="closeModal('memoryModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchMemTab(this,'memTimeline')">Timeline</div>
+      <div class="tab" onclick="switchMemTab(this,'memHighlights')">Highlights</div>
+      <div class="tab" onclick="switchMemTab(this,'memExpense')">Expense Recap</div>
+    </div>
+    <div id="memTimeline" class="tab-content active"><div id="memTimelineList"></div></div>
+    <div id="memHighlights" class="tab-content"><div id="memHighlightsList"></div></div>
+    <div id="memExpense" class="tab-content"><div id="memExpenseData"></div></div>
+  </div>
+</div>
+
+<!-- World Map Modal -->
+<div class="modal" id="mapModal" onclick="if(event.target===this)closeModal('mapModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-map-marked-alt"></i> World Map — Cities Visited</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddPinModal()"><i class="fas fa-plus"></i> Add Pin</button><button class="modal-close" onclick="closeModal('mapModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div style="position:relative;width:100%;height:380px;background:var(--bg-secondary);border-radius:14px;overflow:hidden" id="worldMapContainer">
+      <svg viewBox="0 0 1000 500" style="width:100%;height:100%" id="worldMapSVG">
+        <rect width="1000" height="500" fill="var(--bg-secondary)" rx="14"/>
+        <ellipse cx="195" cy="150" rx="115" ry="75" fill="var(--accent-primary)" opacity=".35"/>
+        <ellipse cx="490" cy="115" rx="95" ry="55" fill="var(--accent-primary)" opacity=".35"/>
+        <ellipse cx="795" cy="135" rx="135" ry="85" fill="var(--accent-primary)" opacity=".35"/>
+        <ellipse cx="240" cy="315" rx="75" ry="95" fill="var(--accent-primary)" opacity=".35"/>
+        <ellipse cx="740" cy="345" rx="55" ry="75" fill="var(--accent-primary)" opacity=".35"/>
+        <text x="500" y="255" text-anchor="middle" fill="var(--text-muted)" font-size="13" opacity=".4">World Map — click Add Pin to mark cities</text>
+      </svg>
+      <div id="mapPinsLayer"></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:16px;justify-content:center;font-size:.85rem">
+      <span><span style="width:11px;height:11px;border-radius:50%;background:var(--success);display:inline-block;margin-right:5px"></span>Visited</span>
+      <span><span style="width:11px;height:11px;border-radius:50%;background:var(--warning);display:inline-block;margin-right:5px"></span>Planned</span>
+      <span><span style="width:11px;height:11px;border-radius:50%;background:var(--danger);display:inline-block;margin-right:5px"></span>Wishlist</span>
+    </div>
+    <div style="margin-top:14px" id="mapPinsList"></div>
+  </div>
+</div>
+
+<!-- Analytics Modal -->
+<div class="modal" id="statsModal" onclick="if(event.target===this)closeModal('statsModal')">
+  <div class="modal-content modal-xl">
+    <div class="modal-header"><h3 class="modal-title"><i class="fas fa-chart-bar"></i> Analytics & Insights</h3><button class="modal-close" onclick="closeModal('statsModal')"><i class="fas fa-times"></i></button></div>
+    <div class="grid grid-2" style="gap:18px">
+      <div class="card"><h4 style="margin-bottom:14px;font-family:'Playfair Display',serif">Spending by Category</h4><div class="chart-bar-container" id="spendChart"></div></div>
+      <div class="card"><h4 style="margin-bottom:14px;font-family:'Playfair Display',serif">Events by Year</h4><div class="chart-bar-container" id="eventsChart"></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h4 style="margin-bottom:14px;font-family:'Playfair Display',serif">Lifetime Stats</h4><div class="grid grid-4" id="lifetimeStats"></div></div>
+  </div>
+</div>
+
+<!-- Concert Buddy Modal -->
+<div class="modal" id="buddyModal" onclick="if(event.target===this)closeModal('buddyModal')">
+  <div class="modal-content modal-large">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-user-friends"></i> Concert Buddies</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddBuddyModal()"><i class="fas fa-plus"></i></button><button class="modal-close" onclick="closeModal('buddyModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div id="buddyModalList"></div>
+  </div>
+</div>
+
+<!-- Smart Alerts Settings Modal -->
+<div class="modal" id="alertsModal" onclick="if(event.target===this)closeModal('alertsModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title"><i class="fas fa-bell"></i> Smart Alerts</h3>
+      <div style="display:flex;gap:8px"><button class="btn btn-sm btn-accent" onclick="openAddAlertModal()"><i class="fas fa-plus"></i></button><button class="modal-close" onclick="closeModal('alertsModal')"><i class="fas fa-times"></i></button></div>
+    </div>
+    <div id="alertsList"></div>
+  </div>
+</div>
+
+<!-- Photo Lightbox -->
+<div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')">
+  <div style="max-width:90vw;max-height:90vh;position:relative">
+    <img id="lightboxImg" style="max-width:90vw;max-height:85vh;border-radius:12px;object-fit:contain" src="" alt="">
+    <div style="text-align:center;color:#fff;margin-top:10px;font-size:.9rem" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg">Done!</span></div>
+
+<script>
+// ====================== IndexedDB ======================
+const DB_NAME='DreamTrackerPhotos',DB_VER=1;let photoDB=null;
+
+function initDB(){
+  return new Promise((res,rej)=>{
+    const req=indexedDB.open(DB_NAME,DB_VER);
+    req.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos',{keyPath:'id'})};
+    req.onsuccess=e=>{photoDB=e.target.result;res(photoDB)};
+    req.onerror=()=>rej(req.error);
+  });
+}
+async function dbSavePhoto(photo){return new Promise((res,rej)=>{const tx=photoDB.transaction('photos','readwrite');tx.objectStore('photos').put(photo);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function dbGetPhotos(groupId,eventId){return new Promise((res,rej)=>{const tx=photoDB.transaction('photos','readonly');const req=tx.objectStore('photos').getAll();req.onsuccess=()=>{let p=req.result||[];if(groupId)p=p.filter(x=>x.groupId===groupId);if(eventId)p=p.filter(x=>x.eventId===eventId);res(p)};req.onerror=()=>rej(req.error)})}
+async function dbDeletePhoto(id){return new Promise((res,rej)=>{const tx=photoDB.transaction('photos','readwrite');tx.objectStore('photos').delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+
+// ====================== STATE ======================
+const defaultState={
+  user:{name:'Dreamer',bio:'',social:{instagram:'',twitter:'',tiktok:'',youtube:''}},
+  settings:{theme:'light',currency:'USD',selectedGroup:null,selectedEvent:null,offline:false},
+  savingsTarget:50000,
+  savings:{total:15000,sources:[{id:1,source:'salary',amount:10000,date:'2026-03-01'},{id:2,source:'bonus',amount:5000,date:'2026-02-15'}]},
+  notifications:[
+    {id:1,title:'Welcome!',desc:'Start by adding your first group',time:'Just now',read:false,icon:'fa-star'},
+  ],
+  presaleCodes:[
+    {id:1,platform:'Weverse',code:'ENH2027VIP',event:'ENHYPEN World Tour'},
+    {id:2,platform:'Ticket.com',code:'EARLYBIRD50',event:'ENHYPEN World Tour'}
+  ],
+  paymentMethods:[
+    {id:1,name:'BCA Credit Card',type:'primary',last4:'4521'},
+    {id:2,name:'Mandiri Debit',type:'backup',last4:'8834'},
+    {id:3,name:'GoPay',type:'ewallet',last4:''}
+  ],
+  platformNotes:[
+    {id:1,platform:'Ticket.com',username:'dreamer123',notes:'Use incognito mode'},
+    {id:2,platform:'Weverse',username:'dreamer_en',notes:'Membership verified'}
+  ],
+  documents:[
+    {id:1,name:'Passport',status:'valid',expiry:'2028-05-15'},
+    {id:2,name:'Korea Visa',status:'needed',expiry:''},
+    {id:3,name:'Travel Insurance',status:'needed',expiry:''}
+  ],
+  vaccinations:[
+    {id:1,name:'COVID-19',status:'completed',date:'2025-01-10'},
+    {id:2,name:'Influenza',status:'needed',date:''}
+  ],
+  buddies:[
+    {id:1,name:'Sarah',avatar:'👩',events:[101]},
+    {id:2,name:'Mike',avatar:'👨',events:[101]}
+  ],
+  fanProjects:[
+    {id:1,name:'Lightstick Wave',description:'Section A-D coordinated wave',contributions:[{buddyId:1,amount:50}],total:100}
+  ],
+  smartAlerts:[
+    {id:1,message:'H-7: Check weather & prepare outfit',active:true},
+    {id:2,message:'H-3: Charge powerbanks & lightstick',active:true},
+    {id:3,message:'H-1: Print e-ticket & check venue',active:true},
+    {id:4,message:"D-Day: Don't forget checklist!",active:true}
+  ],
+  resaleListings:[
+    {id:1,event:'ENHYPEN Jakarta',platform:'Viagogo',price:450,original:400,trend:'up',seller:'Trusted'},
+    {id:2,event:'ENHYPEN Jakarta',platform:'Tokopedia',price:380,original:400,trend:'down',seller:'New'}
+  ],
+  scams:[
+    {id:1,seller:'tiket_murah_99',platform:'Instagram',reason:'No delivery after payment',reports:12}
+  ],
+  memories:[
+    {id:1,date:'2027-01-23',title:'ENHYPEN Jakarta — Day 1',note:'Amazing experience!'}
+  ],
+  mapPins:[
+    {id:1,city:'Jakarta',x:78,y:55,status:'planned'},
+    {id:2,city:'Seoul',x:82,y:32,status:'visited'},
+    {id:3,city:'Tokyo',x:88,y:33,status:'visited'}
+  ],
+  worldClocks:[
+    {city:'Jakarta',timezone:'Asia/Jakarta',flag:'🇮🇩'},
+    {city:'Seoul',timezone:'Asia/Seoul',flag:'🇰🇷'},
+    {city:'Tokyo',timezone:'Asia/Tokyo',flag:'🇯🇵'},
+    {city:'Singapore',timezone:'Asia/Singapore',flag:'🇸🇬'},
+    {city:'Monaco',timezone:'Europe/Monaco',flag:'🇲🇨'},
+    {city:'London',timezone:'Europe/London',flag:'🇬🇧'},
+    {city:'New York',timezone:'America/New_York',flag:'🇺🇸'},
+    {city:'LA',timezone:'America/Los_Angeles',flag:'🇺🇸'},
+    {city:'Sydney',timezone:'Australia/Sydney',flag:'🇦🇺'}
+  ],
+  videoLinks:{},
+  emergencyInfo:{contact:'',blood:'',allergies:''},
+  weatherData:{
+    jakarta:{temp:32,condition:'Thunderstorm',humidity:78,uv:9,outfit:'Hujan 60% → bawa ponco + sepatu anti air',icon:'fa-bolt'},
+    seoul:{temp:18,condition:'Clear',humidity:45,uv:5,outfit:'Cerah, bawa jaket tipis untuk malam',icon:'fa-sun'},
+    tokyo:{temp:22,condition:'Cloudy',humidity:60,uv:6,outfit:'Berawan, bawa payung kecil',icon:'fa-cloud'},
+    singapore:{temp:31,condition:'Rain',humidity:82,uv:7,outfit:'Hujan ringan, bawa payung lipat',icon:'fa-cloud-rain'},
+    monaco:{temp:25,condition:'Sunny',humidity:55,uv:8,outfit:'Panas, sunscreen & topi wajib',icon:'fa-sun'}
+  },
+  currentLocation:null,
+  exchangeRates:{IDR:15800,KRW:1330,JPY:151,SGD:1.35,EUR:0.92,GBP:0.79,AUD:1.54,MYR:4.7},
+  ratesLastFetch:0,
+  groups:[
+    {id:'enhypen',name:'ENHYPEN',category:'kpop',color:'#e8d5c4',icon:'🔥',
+     packing:{
+       clothing:[{id:1,text:'Concert outfit (comfortable)',completed:false},{id:2,text:'Comfortable shoes',completed:false}],
+       kpop:[{id:3,text:'Lightstick (batteries charged!)',completed:false},{id:4,text:'Fan slogan/banner',completed:false}],
+       personal:[{id:5,text:'Skincare basics',completed:false}],
+       electronics:[{id:6,text:'Powerbank 20000mAh',completed:false}],
+       documents:[{id:7,text:'ID Card/KTP',completed:false},{id:8,text:'E-ticket (printed)',completed:false}],
+       health:[{id:9,text:'Hand sanitizer',completed:false},{id:10,text:'Masks',completed:false}],
+       concertday:[{id:11,text:'Small clear bag',completed:false},{id:12,text:'Portable fan',completed:false}]
+     },
+     events:[{
+       id:101,name:'ENHYPEN World Tour in Jakarta',date:'2027-01-23',time:'19:00',
+       venue:'Indonesia Arena',location:'Jakarta, Indonesia',status:'wishlist',
+       budget:{ticket:400,flight:0,hotel:200,meals:100,transport:50,merch:150,total:900},
+       setlist:[
+         {id:1,title:'Given-Taken',played:false},{id:2,title:"Let Me In (20 'Carnival')",played:false},
+         {id:3,title:'10 Months',played:false},{id:4,title:'Fever',played:false},
+         {id:5,title:'Drunk-Dazed',played:false},{id:6,title:'Tamed-Dashed',played:false},
+         {id:7,title:'Blessed-Cursed',played:false},{id:8,title:'Future Perfect',played:false},
+         {id:9,title:'Sweet Venom',played:false},{id:10,title:'Orange Flower',played:false}
+       ],
+       review:null,tripLegs:[{id:1,from:'Jakarta',to:'Seoul',mode:'flight',date:'2027-01-20',cost:350}],
+       travel:{from:'Jakarta (CGK)',to:'Seoul (ICN)',flightPrice:350,hotelName:'Lotte City Hotel',hotelNights:4,hotelPricePerNight:120}
+     }]
+    },
+    {id:'seventeen',name:'SEVENTEEN',category:'kpop',color:'#d4a8a8',icon:'💎',packing:{clothing:[],kpop:[],personal:[],electronics:[],documents:[],health:[],concertday:[]},events:[]},
+    {id:'f1',name:'Formula 1',category:'f1',color:'#b8d4e3',icon:'🏎️',packing:{clothing:[],kpop:[],personal:[],electronics:[],documents:[],health:[],concertday:[]},events:[]},
+    {id:'straykids',name:'Stray Kids',category:'kpop',color:'#a8c5b5',icon:'🎭',packing:{clothing:[],kpop:[],personal:[],electronics:[],documents:[],health:[],concertday:[]},events:[]}
+  ]
+};
+
+let S={};
+let selectedColor='#e8d5c4';
+let qTimer=null,qSecs=0,warInterval=null;
+let editingIncomeId=null;
+
+function loadState(){const saved=localStorage.getItem('dtp_v2');if(saved){try{const p=JSON.parse(saved);S=deepMerge(JSON.parse(JSON.stringify(defaultState)),p)}catch(e){S=JSON.parse(JSON.stringify(defaultState))}}else{S=JSON.parse(JSON.stringify(defaultState))}}
+function saveState(){localStorage.setItem('dtp_v2',JSON.stringify(S))}
+function deepMerge(target,source){for(const key in source){if(source[key]&&typeof source[key]==='object'&&!Array.isArray(source[key])&&key in target&&typeof target[key]==='object'&&!Array.isArray(target[key])){deepMerge(target[key],source[key])}else{target[key]=source[key]}}return target}
+
+// ====================== EXCHANGE RATES ======================
+async function fetchRates(){
+  const now=Date.now();
+  if(S.ratesLastFetch && now-S.ratesLastFetch<3600000)return;
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD');
+    const d=await r.json();
+    if(d.result==='success'){S.exchangeRates={...S.exchangeRates,...d.rates};S.ratesLastFetch=now;saveState();renderCurrencyBar();showToast('💱 Exchange rates updated (live)')}
+  }catch(e){console.log('Using cached rates')}
+}
+
+function formatMoney(usd){
+  const c=S.settings.currency;const r=S.exchangeRates[c]||1;const v=usd*r;
+  const sym={USD:'$',IDR:'Rp',KRW:'₩',JPY:'¥',SGD:'S$',EUR:'€',GBP:'£',AUD:'A$',MYR:'RM'}[c]||'$';
+  if(c==='IDR')return sym+Math.floor(v).toLocaleString('id-ID');
+  return sym+v.toLocaleString('en-US',{maximumFractionDigits:0});
+}
+
+const CURRENCIES=['USD','IDR','KRW','JPY','SGD','EUR','GBP','AUD','MYR'];
+function cycleCurrency(){const i=CURRENCIES.indexOf(S.settings.currency);S.settings.currency=CURRENCIES[(i+1)%CURRENCIES.length];saveState();renderAll();showToast(`Currency: ${S.settings.currency}`)}
+
+function renderCurrencyBar(){
+  const el=document.getElementById('currencyRateBar');const el2=document.getElementById('currencyBadge');
+  if(!el)return;
+  const pairs=['IDR','KRW','JPY','SGD','EUR'];
+  const live=S.ratesLastFetch>0;
+  el.innerHTML=`<div class="currency-bar" style="font-size:.78rem">${live?'<span class="rate-live">● LIVE</span>':'<span style="color:var(--text-muted)">● Cached</span>'} ${pairs.map(c=>{const sym={IDR:'Rp',KRW:'₩',JPY:'¥',SGD:'S$',EUR:'€'}[c];return`<span class="currency-rate">${sym}${(S.exchangeRates[c]||1).toLocaleString('en-US',{maximumFractionDigits:0})}</span>`}).join('')} <button class="btn btn-xs btn-secondary" onclick="fetchRates()"><i class="fas fa-sync-alt"></i></button></div>`;
+  if(el2)el2.textContent=`Active: ${S.settings.currency}`;
+}
+
+// ====================== GEOLOCATION ======================
+function detectLocation(){
+  showToast('📍 Detecting your location...');
+  if(!navigator.geolocation){showToast('Geolocation not supported');return}
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const{latitude:lat,longitude:lon}=pos.coords;
+    try{
+      const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`,{headers:{'User-Agent':'DreamTrackerPro/1.0'}});
+      const d=await r.json();
+      const city=d.address?.city||d.address?.town||d.address?.village||'Unknown';
+      const country=d.address?.country||'';
+      S.currentLocation={city,country,lat,lon};saveState();
+      // Try to match event
+      let matched=null;
+      S.groups.forEach(g=>g.events.forEach(e=>{if(e.location&&e.location.toLowerCase().includes(city.toLowerCase()))matched=e}));
+      const bar=document.getElementById('locationBar');
+      if(bar){bar.innerHTML=`<div class="location-indicator"><i class="fas fa-location-dot"></i><strong>${city}, ${country}</strong>${matched?`<span style="margin-left:8px">→ Matched: <strong>${matched.name}</strong></span>`:''}</div>`}
+      if(matched)showToast(`📍 Venue detected: ${matched.venue}!`);
+      else showToast(`📍 ${city}, ${country}`);
+    }catch(e){showToast(`📍 Lat: ${lat.toFixed(3)}, Lon: ${lon.toFixed(3)}`)}
+  },err=>{showToast('Could not get location. Check permissions.')},{enableHighAccuracy:true,timeout:8000})
+}
+
+// ====================== THEME ======================
+function toggleTheme(){S.settings.theme=S.settings.theme==='light'?'dark':'light';applyTheme();saveState()}
+function applyTheme(){document.documentElement.setAttribute('data-theme',S.settings.theme);const ic=document.getElementById('themeIcon');if(ic)ic.className=S.settings.theme==='light'?'fas fa-moon':'fas fa-sun'}
+
+// ====================== CLOCK ======================
+function updateWorldClock(){
+  const el=document.getElementById('worldClock');if(!el)return;
+  el.innerHTML=S.worldClocks.slice(0,4).map(c=>{const t=new Date().toLocaleTimeString('en-US',{timeZone:c.timezone,hour:'2-digit',minute:'2-digit',hour12:false});return`<div class="clock-item"><div class="clock-time">${t}</div><div class="clock-city">${c.flag} ${c.city}</div></div>`}).join('')
+}
+function openWorldClockModal(){renderFullClock();openModal('worldClockModal')}
+function renderFullClock(){
+  const el=document.getElementById('fullClock');if(!el)return;
+  el.innerHTML=S.worldClocks.map((c,i)=>{
+    const now=new Date();const t=now.toLocaleTimeString('en-US',{timeZone:c.timezone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const d=now.toLocaleDateString('en-US',{timeZone:c.timezone,weekday:'short',month:'short',day:'numeric'});
+    return`<div style="background:var(--bg-secondary);padding:18px;border-radius:14px;text-align:center;border:1px solid var(--border)">
+      <div style="font-size:1.8rem;margin-bottom:6px">${c.flag}</div>
+      <div style="font-weight:600">${c.city}</div>
+      <div style="font-size:1.6rem;font-weight:700;font-family:monospace;margin:8px 0">${t}</div>
+      <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:10px">${d}</div>
+      <button class="btn btn-xs btn-danger" onclick="deleteClockCity(${i})"><i class="fas fa-trash"></i> Remove</button>
+    </div>`
+  }).join('')
+}
+function deleteClockCity(i){S.worldClocks.splice(i,1);saveState();renderFullClock();updateWorldClock()}
+function openAddClockModal(){
+  openGenericModal({title:'Add Clock City',fields:[
+    {key:'city',label:'City Name',placeholder:'e.g. Dubai'},
+    {key:'timezone',label:'Timezone (IANA)',placeholder:'e.g. Asia/Dubai'},
+    {key:'flag',label:'Flag Emoji',placeholder:'🇦🇪'}
+  ],onSave:v=>{if(!v.city||!v.timezone)return showToast('City & timezone required');S.worldClocks.push({city:v.city,timezone:v.timezone,flag:v.flag||'🏳️'});saveState();renderFullClock();updateWorldClock();showToast('City added!')}})
+}
+
+// ====================== DASHBOARD ======================
+function renderAll(){applyTheme();renderDashboard();renderGroups();renderSavings();renderWeather();renderCurrencyBar();renderWarCountdown();renderNotifications();if(S.settings.selectedGroup)renderGroupDetail()}
+
+function renderDashboard(){
+  const totalEvts=S.groups.reduce((s,g)=>s+g.events.length,0);
+  const done=S.groups.reduce((s,g)=>s+g.events.filter(e=>e.status==='completed').length,0);
+  const totalBudget=S.groups.reduce((s,g)=>s+g.events.reduce((ss,e)=>ss+(e.budget?.total||0),0),0);
+  setText('statEvents',totalEvts);setText('statDone',done);setText('statBudget',formatMoney(totalBudget));setText('statSavings',formatMoney(S.savings.total));setText('sidebarSavings',formatMoney(S.savings.total));setText('availBudget',formatMoney(S.savings.total-totalBudget));
+  // Progress (goal: 15 events)
+  const pct=Math.min(100,Math.round((done/15)*100));
+  const circ=document.getElementById('progressCircle');const pctEl=document.getElementById('progressPct');
+  if(circ){const full=2*Math.PI*72;circ.style.strokeDashoffset=full-(pct/100)*full}
+  if(pctEl)pctEl.textContent=pct+'%';
+  renderDashGroups();renderAIInsights();renderUpcomingCountdowns();
+}
+function setText(id,val){const el=document.getElementById(id);if(el)el.textContent=val}
+
+function renderDashGroups(){
+  const el=document.getElementById('dashGroups');if(!el)return;
+  el.innerHTML=S.groups.map(g=>{
+    const done=g.events.filter(e=>e.status==='completed').length;const total=g.events.length;const budget=g.events.reduce((s,e)=>s+(e.budget?.total||0),0);
+    return`<div class="card artist-card" onclick="selectGroup('${g.id}')" style="--artist-color:${g.color};cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:1.8rem">${g.icon}</span><span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600">${g.name}</span></div>
+        <span class="badge">${total} events</span>
+      </div>
+      <div style="font-size:.87rem;color:var(--text-secondary)"><i class="fas fa-check-circle"></i> ${done} done &nbsp;·&nbsp; <i class="fas fa-wallet"></i> ${formatMoney(budget)}</div>
+      <div class="budget-bar" style="margin-top:10px"><div class="budget-progress" style="width:${total>0?(done/total)*100:0}%"></div></div>
+    </div>`
+  }).join('')
+}
+
+function renderGroups(){
+  const el=document.getElementById('sidebarGroups');if(!el)return;
+  el.innerHTML=S.groups.map(g=>`<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;transition:all .25s;margin-bottom:6px;background:${S.settings.selectedGroup===g.id?'var(--accent-primary)':'var(--bg-secondary)'}" onclick="selectGroup('${g.id}')">
+    <span style="font-size:1.4rem">${g.icon}</span>
+    <div style="flex:1"><div style="font-weight:600;font-size:.92rem">${g.name}</div><div style="font-size:.77rem;color:var(--text-muted)">${g.events.length} events</div></div>
+    <div style="width:10px;height:10px;border-radius:50%;background:${g.color}"></div>
+  </div>`).join('')
+}
+
+function renderUpcomingCountdowns(){
+  const el=document.getElementById('sidebarCountdowns');if(!el)return;
+  const upcoming=[];S.groups.forEach(g=>g.events.forEach(e=>{if(new Date(e.date)>new Date())upcoming.push({...e,group:g.name,color:g.color})}));upcoming.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  el.innerHTML=upcoming.slice(0,3).map(e=>{const d=Math.ceil((new Date(e.date)-new Date())/(864e5));return`<div style="padding:10px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px;border-left:4px solid ${e.color}"><div style="font-weight:600;font-size:.88rem">${e.group}</div><div style="font-size:.8rem;color:var(--text-secondary)">${e.name}</div><div style="font-size:.77rem;color:var(--accent-tertiary);margin-top:3px">${d} days • ${fmtDate(e.date)}</div></div>`}).join('')||'<p style="color:var(--text-muted);font-size:.88rem">No upcoming events</p>'
+}
+
+function renderAIInsights(){
+  const el=document.getElementById('aiInsights');if(!el)return;
+  const totalCost=S.groups.reduce((s,g)=>s+g.events.reduce((ss,e)=>ss+(e.budget?.total||0),0),0);
+  const remaining=S.savings.total-totalCost;
+  el.innerHTML=[
+    {icon:'📉',title:'Price Prediction',desc:'Ticket prices typically rise 3 weeks before concerts. Book early!'},
+    {icon:'💰',title:'Budget Forecast',desc:`${remaining>=0?'On track! '+formatMoney(remaining)+' remaining after all events.':'⚠️ Budget deficit: '+formatMoney(Math.abs(remaining))}`},
+    {icon:'🔔',title:'Smart Alerts',desc:`${S.smartAlerts.filter(a=>a.active).length} active alerts set`}
+  ].map(item=>`<div style="padding:12px;background:var(--bg-secondary);border-radius:10px;margin-bottom:8px;cursor:pointer" onclick="openModal('alertsModal')">
+    <div style="font-size:1.4rem;margin-bottom:4px">${item.icon}</div>
+    <div style="font-weight:600;font-size:.88rem;margin-bottom:2px">${item.title}</div>
+    <div style="font-size:.8rem;color:var(--text-secondary)">${item.desc}</div>
+  </div>`).join('')
+}
+
+// ====================== SAVINGS / BUDGET ======================
+function renderSavings(){
+  const pct=Math.min(100,Math.round((S.savings.total/S.savingsTarget)*100));
+  setText('bSavTotal',formatMoney(S.savings.total));setText('bTarget',formatMoney(S.savingsTarget));
+  const bar=document.getElementById('bBar');if(bar)bar.style.width=pct+'%';
+  const inp=document.getElementById('bTargetInput');if(inp)inp.value=S.savingsTarget;
+  renderIncomeHistory();
+}
+function updateTarget(){const inp=document.getElementById('bTargetInput');if(inp){S.savingsTarget=parseFloat(inp.value)||50000;saveState();renderSavings();renderDashboard()}}
+function addIncome(){const src=document.getElementById('bSource').value;const amt=parseFloat(document.getElementById('bAmount').value)||0;if(amt<=0)return showToast('Enter a valid amount');S.savings.sources.push({id:Date.now(),source:src,amount:amt,date:new Date().toISOString().split('T')[0]});S.savings.total+=amt;saveState();renderSavings();renderDashboard();document.getElementById('bAmount').value='';showToast('Income added!')}
+function renderIncomeHistory(){
+  const el=document.getElementById('incomeHistory');if(!el)return;
+  const sorted=[...S.savings.sources].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  el.innerHTML=sorted.map(s=>`<div class="income-item" onclick="editIncome(${s.id})">
+    <div><div style="font-weight:600;font-size:.9rem;text-transform:capitalize">${s.source}</div><div style="font-size:.77rem;color:var(--text-muted)">${s.date}</div></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="color:var(--success);font-weight:700">+${formatMoney(s.amount)}</span>
+      <div class="item-actions"><button class="btn btn-xs btn-danger" onclick="event.stopPropagation();deleteIncome(${s.id})"><i class="fas fa-trash"></i></button></div>
+    </div>
+  </div>`).join('')||'<p style="text-align:center;color:var(--text-muted)">No income yet</p>'
+}
+function editIncome(id){const s=S.savings.sources.find(x=>x.id===id);if(!s)return;openGenericModal({title:'Edit Income',fields:[{key:'source',label:'Source',type:'select',options:[{value:'salary',label:'Salary'},{value:'bonus',label:'Bonus/THR'},{value:'freelance',label:'Freelance'},{value:'savings',label:'Old Savings'},{value:'other',label:'Other'}]},{key:'amount',label:'Amount (USD)',type:'number'},{key:'date',label:'Date',type:'date'}],data:{source:s.source,amount:s.amount,date:s.date},onDelete:()=>{deleteIncome(id)},onSave:v=>{const oldAmt=s.amount;const newAmt=parseFloat(v.amount)||0;S.savings.total=S.savings.total-oldAmt+newAmt;s.source=v.source;s.amount=newAmt;s.date=v.date;saveState();renderSavings();renderDashboard();showToast('Income updated!')}})}
+function deleteIncome(id){if(!confirm('Delete this income?'))return;const s=S.savings.sources.find(x=>x.id===id);if(s){S.savings.total-=s.amount;S.savings.sources=S.savings.sources.filter(x=>x.id!==id);saveState();renderSavings();renderDashboard();showToast('Deleted')}}
+
+// ====================== GROUP MANAGEMENT ======================
+function selectGroup(id){S.settings.selectedGroup=id;S.settings.selectedEvent=null;document.getElementById('dashboardView').style.display='none';document.getElementById('groupView').style.display='block';renderGroupDetail();saveState();renderGroups()}
+function showDashboard(){S.settings.selectedGroup=null;S.settings.selectedEvent=null;document.getElementById('dashboardView').style.display='block';document.getElementById('groupView').style.display='none';renderDashboard();renderGroups()}
+let pickedColor='#e8d5c4';
+function pickColor(el,c){document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');pickedColor=c}
+function pickColorHex(c){pickedColor=c}
+function openEditGroupModal(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;
+  document.getElementById('groupModalTitle').textContent='Edit Group';
+  document.getElementById('editingGroupId').value=g.id;
+  document.getElementById('gName').value=g.name;
+  document.getElementById('gCategory').value=g.category;
+  document.getElementById('gIcon').value=g.icon;
+  pickedColor=g.color;
+  document.getElementById('groupDeleteBtn').style.display='block';
+  openModal('addGroupModal');
+}
+function saveGroup(){
+  const name=document.getElementById('gName').value.trim();if(!name)return showToast('Enter group name');
+  const editId=document.getElementById('editingGroupId').value;
+  if(editId){const g=S.groups.find(x=>x.id===editId);if(g){g.name=name;g.category=document.getElementById('gCategory').value;g.icon=document.getElementById('gIcon').value||'🎵';g.color=pickedColor;saveState();closeModal('addGroupModal');renderAll();showToast('Group updated!')}}
+  else{const id='g_'+Date.now();S.groups.push({id,name,category:document.getElementById('gCategory').value,icon:document.getElementById('gIcon').value||'🎵',color:pickedColor,packing:{clothing:[],kpop:[],personal:[],electronics:[],documents:[],health:[],concertday:[]},events:[]});saveState();closeModal('addGroupModal');renderAll();showToast(`${name} added!`)}
+}
+function openAddGroupModal(){document.getElementById('groupModalTitle').textContent='Add Group';document.getElementById('editingGroupId').value='';document.getElementById('gName').value='';document.getElementById('gIcon').value='';document.getElementById('groupDeleteBtn').style.display='none';openModal('addGroupModal')}
+function deleteCurrentGroup(){const id=document.getElementById('editingGroupId').value;if(!confirm('Delete this group and all its events?'))return;S.groups=S.groups.filter(g=>g.id!==id);if(S.settings.selectedGroup===id)showDashboard();saveState();closeModal('addGroupModal');renderAll();showToast('Group deleted')}
+
+// ====================== EVENT MANAGEMENT ======================
+function openAddEventModal(){document.getElementById('eventModalTitle').textContent='Add Event';document.getElementById('editingEventId').value='';document.getElementById('eName').value='';document.getElementById('eDate').value='';document.getElementById('eTime').value='';document.getElementById('eVenue').value='';document.getElementById('eLocation').value='';document.getElementById('eTicket').value='';document.getElementById('eBudget').value='';document.getElementById('eStatus').value='wishlist';document.getElementById('eventDeleteBtn').style.display='none';openModal('addEventModal')}
+function openEditEventModal(id){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===id);if(!e)return;
+  document.getElementById('eventModalTitle').textContent='Edit Event';
+  document.getElementById('editingEventId').value=id;
+  document.getElementById('eName').value=e.name;
+  document.getElementById('eDate').value=e.date;
+  document.getElementById('eTime').value=e.time||'';
+  document.getElementById('eVenue').value=e.venue||'';
+  document.getElementById('eLocation').value=e.location||'';
+  document.getElementById('eTicket').value=e.budget?.ticket||'';
+  document.getElementById('eBudget').value=e.budget?.total||'';
+  document.getElementById('eStatus').value=e.status||'wishlist';
+  document.getElementById('eventDeleteBtn').style.display='block';
+  openModal('addEventModal');
+}
+function saveEvent(){
+  const name=document.getElementById('eName').value.trim();const date=document.getElementById('eDate').value;if(!name||!date)return showToast('Name and date required');
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;
+  const editId=parseInt(document.getElementById('editingEventId').value)||null;
+  const budget=parseFloat(document.getElementById('eBudget').value)||0;const ticket=parseFloat(document.getElementById('eTicket').value)||0;const status=document.getElementById('eStatus').value;
+  if(editId){
+    const e=g.events.find(x=>x.id===editId);
+    if(e){e.name=name;e.date=date;e.time=document.getElementById('eTime').value;e.venue=document.getElementById('eVenue').value;e.location=document.getElementById('eLocation').value;e.budget.ticket=ticket;e.budget.total=budget;e.status=status;if(status==='completed')fireConfetti();saveState();closeModal('addEventModal');renderGroupDetail();showToast('Event updated!')}
+  }else{
+    const id=Date.now();g.events.push({id,name,date,time:document.getElementById('eTime').value,venue:document.getElementById('eVenue').value,location:document.getElementById('eLocation').value,status,budget:{ticket,flight:0,hotel:0,meals:0,transport:0,merch:0,total:budget},setlist:[],review:null,tripLegs:[],travel:{}});
+    saveState();closeModal('addEventModal');renderGroupDetail();addNotif(name,'Event added to your tracker!','fa-calendar-plus');showToast('Event added!')
+  }
+}
+function deleteCurrentEvent(){const id=parseInt(document.getElementById('editingEventId').value);if(!confirm('Delete event?'))return;const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(g){g.events=g.events.filter(e=>e.id!==id);if(S.settings.selectedEvent===id)S.settings.selectedEvent=null;saveState();closeModal('addEventModal');renderGroupDetail();showToast('Event deleted')}}
+function selectEvent(id){S.settings.selectedEvent=id;saveState();renderGroupEvents();renderEventDetails();renderSetlist();renderReviewForm();renderPhotos();renderVideoLinks();renderTripLegs()}
+function changeStatus(id,status){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===id);if(e){e.status=status;if(status==='completed'){fireConfetti();addNotif(e.name,'Completed! Add your review now.','fa-star')}saveState();renderGroupEvents();renderGroupTimeline();showToast('Status: '+status)}}
+
+// ====================== GROUP DETAIL ======================
+function renderGroupDetail(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;
+  const titleEl=document.getElementById('groupTitle');if(titleEl){titleEl.innerHTML=`${g.icon} ${g.name}`;titleEl.style.color=g.color}
+  renderGroupEvents();renderPackingLists();renderGroupTimeline();renderBuddiesList();renderSplitBill();renderFanProjects();renderSetlist();renderPhotos();renderVideoLinks();renderTripLegs();renderNearby();renderReviewForm();renderComparison();if(S.settings.selectedEvent)renderEventDetails();
+}
+
+function renderGroupEvents(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const el=document.getElementById('groupEventsList');if(!el||!g)return;
+  if(!g.events.length){el.innerHTML='<div class="empty-state"><i class="fas fa-calendar-plus"></i><h3>No events yet</h3><p>Add your first event!</p></div>';return}
+  el.innerHTML=g.events.map(e=>`<div class="event-card ${S.settings.selectedEvent===e.id?'selected':''}" onclick="selectEvent(${e.id})">
+    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:10px">
+      <div style="flex:1">
+        <div class="event-title">${e.name}</div>
+        <div class="event-meta"><span><i class="fas fa-calendar"></i> ${fmtDate(e.date)}</span><span><i class="fas fa-clock"></i> ${e.time||'TBA'}</span><span><i class="fas fa-map-marker-alt"></i> ${e.location||e.venue||'–'}</span></div>
+      </div>
+      <span class="event-status status-${e.status}">${e.status}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:.87rem;color:var(--text-secondary)"><i class="fas fa-wallet"></i> ${formatMoney(e.budget?.total||0)}</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();openEditEventModal(${e.id})" title="Edit"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-xs btn-success" onclick="event.stopPropagation();changeStatus(${e.id},'confirmed')" title="Confirm"><i class="fas fa-check"></i></button>
+        <button class="btn btn-xs btn-accent" onclick="event.stopPropagation();changeStatus(${e.id},'completed')" title="Complete"><i class="fas fa-flag-checkered"></i></button>
+        <button class="btn btn-xs btn-danger" onclick="event.stopPropagation();deleteEventDirect(${e.id})" title="Delete"><i class="fas fa-trash"></i></button>
+      </div>
+    </div>
+  </div>`).join('')
+}
+function deleteEventDirect(id){if(!confirm('Delete event?'))return;const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(g){g.events=g.events.filter(e=>e.id!==id);if(S.settings.selectedEvent===id)S.settings.selectedEvent=null;saveState();renderGroupDetail();showToast('Event deleted')}}
+
+function renderEventDetails(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);if(!e)return;
+  const fillInput=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
+  fillInput('tfFrom',e.travel?.from);fillInput('tfTo',e.travel?.to||e.location);fillInput('tfPrice',e.travel?.flightPrice);fillInput('tfHotel',e.travel?.hotelName);fillInput('tfNights',e.travel?.hotelNights||3);fillInput('tfHotelPrice',e.travel?.hotelPricePerNight);fillInput('tfMealDay',e.budget?.meals);fillInput('tfMealDays',5);
+  updateMealTotal();
+  const v=document.getElementById('venueDetails');
+  if(v)v.innerHTML=`<div style="padding:14px;background:var(--bg-secondary);border-radius:11px"><h5 style="margin-bottom:10px;font-family:'Playfair Display',serif">${e.venue||'TBA'}</h5><p style="color:var(--text-secondary);margin-bottom:6px"><i class="fas fa-map-marker-alt"></i> ${e.location||'–'}</p><p style="color:var(--text-secondary)"><i class="fas fa-clock"></i> ${e.time||'TBA'}</p></div>`;
+  const ds=document.getElementById('daySchedule');
+  if(ds)ds.innerHTML=`<div class="timeline-item"><div class="timeline-date">09:00</div><div class="timeline-title">Breakfast</div></div><div class="timeline-item"><div class="timeline-date">12:00</div><div class="timeline-title">Arrive at venue</div><div class="timeline-desc">Queue for merch</div></div><div class="timeline-item"><div class="timeline-date">16:00</div><div class="timeline-title">Doors open</div></div><div class="timeline-item"><div class="timeline-date">${e.time||'19:00'}</div><div class="timeline-title" style="color:var(--danger)">🎤 CONCERT!</div></div>`;
+  const ec=document.getElementById('eContact');const eb=document.getElementById('eBlood');const ea=document.getElementById('eAllergies');
+  if(ec)ec.value=S.emergencyInfo?.contact||'';if(eb)eb.value=S.emergencyInfo?.blood||'';if(ea)ea.value=S.emergencyInfo?.allergies||'';
+}
+function autoSaveTravelBudget(){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);if(!e)return;const f=parseFloat(document.getElementById('tfPrice').value)||0;const n=parseInt(document.getElementById('tfNights').value)||0;const hp=parseFloat(document.getElementById('tfHotelPrice').value)||0;const md=parseFloat(document.getElementById('tfMealDay').value)||0;const mdays=parseInt(document.getElementById('tfMealDays').value)||0;e.travel={from:document.getElementById('tfFrom').value,to:document.getElementById('tfTo').value,flightPrice:f,hotelName:document.getElementById('tfHotel').value,hotelNights:n,hotelPricePerNight:hp};e.budget.flight=f;e.budget.hotel=n*hp;e.budget.meals=md*mdays;e.budget.total=e.budget.ticket+e.budget.flight+e.budget.hotel+e.budget.meals+e.budget.transport+e.budget.merch;updateMealTotal();saveState();renderGroupEvents()}
+function updateMealTotal(){const md=parseFloat(document.getElementById('tfMealDay')?.value)||0;const d=parseInt(document.getElementById('tfMealDays')?.value)||0;const el=document.getElementById('tfMealTotal');if(el)el.textContent=formatMoney(md*d)}
+function saveEmergencyInfo(){S.emergencyInfo={contact:document.getElementById('eContact')?.value||'',blood:document.getElementById('eBlood')?.value||'',allergies:document.getElementById('eAllergies')?.value||''};saveState()}
+
+// ====================== TABS ======================
+function switchTab(tabEl,contentId){document.querySelectorAll('#groupTabs .tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));tabEl.classList.add('active');const el=document.getElementById(contentId);if(el)el.classList.add('active')}
+function switchMemTab(tabEl,contentId){const parent=tabEl.closest('.modal-content');parent.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));parent.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));tabEl.classList.add('active');const el=parent.getElementById?parent.getElementById(contentId):document.getElementById(contentId);if(el)el.classList.add('active');renderMemoryVault()}
+
+// ====================== PACKING LISTS ======================
+const packCats=[{key:'clothing',label:'Clothing',icon:'fa-tshirt',bg:'#e8d5c4'},{key:'kpop',label:'K-Pop Essentials',icon:'fa-star',bg:'#d4c4b0'},{key:'personal',label:'Personal Care',icon:'fa-tooth',bg:'#a8c5b5'},{key:'electronics',label:'Electronics',icon:'fa-plug',bg:'#b8d4e3'},{key:'documents',label:'Documents',icon:'fa-passport',bg:'#c9b8d4'},{key:'health',label:'Health & Safety',icon:'fa-first-aid',bg:'#d4a8a8'},{key:'concertday',label:'Concert Day Bag',icon:'fa-shopping-bag',bg:'#f5ebe0'}];
+
+function renderPackingLists(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const el=document.getElementById('packingGrid');if(!el||!g)return;
+  el.innerHTML=packCats.map((cat,ci)=>`<div class="${cat.key==='concertday'?'grid-2':''}" style="${cat.key==='concertday'?'grid-column:span 2':''}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-family:'Playfair Display',serif;font-size:1rem;font-weight:600">
+      <div style="width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:${cat.bg}"><i class="fas ${cat.icon}" style="font-size:.8rem"></i></div>
+      ${cat.label}
+      <button class="btn btn-xs btn-secondary" onclick="addPackItem('${cat.key}')" style="margin-left:auto"><i class="fas fa-plus"></i> Add</button>
+    </div>
+    <ul class="checklist" id="pack_${cat.key}">${renderPackItems(g,cat.key)}</ul>
+  </div>`).join('');
+  checkPackingComplete(g);
+}
+function renderPackItems(g,cat){
+  const items=g.packing[cat]||[];
+  return items.map(item=>`<li class="checklist-item ${item.completed?'completed':''}" onclick="togglePack('${cat}',${item.id})">
+    <div class="checklist-checkbox">${item.completed?'<i class="fas fa-check"></i>':''}</div>
+    <span class="checklist-text" contenteditable="true" onclick="event.stopPropagation()" onblur="updatePackText('${cat}',${item.id},this.innerText)">${item.text}</span>
+    <div class="checklist-actions"><button class="btn btn-xs btn-danger" onclick="event.stopPropagation();deletePackItem('${cat}',${item.id})"><i class="fas fa-times"></i></button></div>
+  </li>`).join('')||'<li style="color:var(--text-muted);padding:10px;font-size:.85rem">Empty — click Add above</li>'
+}
+function checkPackingComplete(g){let total=0,done=0;packCats.forEach(c=>{const items=g.packing[c.key]||[];total+=items.length;done+=items.filter(i=>i.completed).length});if(total>0&&done===total){fireConfetti();showToast('🎉 All packed! Ready to go!')}}
+function togglePack(cat,id){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const item=g?.packing[cat]?.find(i=>i.id===id);if(item){item.completed=!item.completed;saveState();renderPackingLists();if(item.completed)showToast('✅ '+item.text)}}
+function updatePackText(cat,id,txt){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const item=g?.packing[cat]?.find(i=>i.id===id);if(item){item.text=txt.trim();saveState()}}
+function addPackItem(cat){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;if(!g.packing[cat])g.packing[cat]=[];g.packing[cat].push({id:Date.now(),text:'New item',completed:false});saveState();renderPackingLists()}
+function deletePackItem(cat,id){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;g.packing[cat]=g.packing[cat].filter(i=>i.id!==id);saveState();renderPackingLists()}
+
+// ====================== PHOTOS (IndexedDB) ======================
+async function handlePhotoUpload(event){const files=event.target.files;if(!files.length)return;const g=S.groups.find(x=>x.id===S.settings.selectedGroup);let count=0;for(const file of files){if(!file.type.startsWith('image/'))continue;const data=await toBase64(file);const photo={id:'ph_'+Date.now()+'_'+Math.random().toString(36).slice(2),groupId:S.settings.selectedGroup,eventId:S.settings.selectedEvent,name:file.name,data,date:new Date().toISOString().split('T')[0],size:Math.round(file.size/1024)+'KB'};await dbSavePhoto(photo);count++}showToast(`📸 ${count} photo(s) saved permanently!`);document.getElementById('photoDropZone').classList.remove('dragover');renderPhotos()}
+async function handlePhotoDrop(e){e.preventDefault();document.getElementById('photoDropZone').classList.remove('dragover');await handlePhotoUpload({target:{files:e.dataTransfer.files}})}
+async function renderPhotos(){
+  const el=document.getElementById('photoGrid');if(!el)return;el.innerHTML='<p style="color:var(--text-muted)">Loading photos...</p>';
+  try{const photos=await dbGetPhotos(S.settings.selectedGroup,null);el.innerHTML=photos.length?photos.map(p=>`<div class="photo-item"><img src="${p.data}" alt="${p.name}" loading="lazy" onclick="openLightbox('${p.id}','${p.name}',event)"><div class="photo-overlay"><button class="btn btn-xs btn-danger" onclick="deletePhoto('${p.id}',event)"><i class="fas fa-trash"></i></button><button class="btn btn-xs btn-secondary" onclick="downloadPhoto('${p.id}',event)"><i class="fas fa-download"></i></button></div><div class="photo-meta">${p.name.length>18?p.name.slice(0,18)+'…':p.name} · ${p.size}</div></div>`).join(''):'<p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:30px">No photos yet. Upload above! They\'re stored permanently on your device.</p>'}catch(e){el.innerHTML='<p style="color:var(--danger)">Error loading photos</p>'}
+}
+async function openLightbox(id,name,event){if(event)event.stopPropagation();try{const photos=await dbGetPhotos();const p=photos.find(x=>x.id===id);if(p){document.getElementById('lightboxImg').src=p.data;document.getElementById('lightboxCaption').textContent=name;openModal('lightboxModal')}}catch(e){}}
+async function deletePhoto(id,event){if(event)event.stopPropagation();if(!confirm('Delete this photo?'))return;await dbDeletePhoto(id);renderPhotos();showToast('Photo deleted')}
+async function downloadPhoto(id,event){if(event)event.stopPropagation();try{const photos=await dbGetPhotos();const p=photos.find(x=>x.id===id);if(p){const a=document.createElement('a');a.href=p.data;a.download=p.name;a.click();showToast('Downloading...')}}catch(e){}}
+function toBase64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=e=>res(e.target.result);r.onerror=rej;r.readAsDataURL(file)})}
+
+// ====================== VIDEO LINKS ======================
+function renderVideoLinks(){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const el=document.getElementById('videoLinksContainer');if(!el||!g)return;const key=`${g.id}_${S.settings.selectedEvent||'all'}`;const videos=S.videoLinks[key]||[];el.innerHTML=videos.length?videos.map(v=>`<div class="video-link-card"><div class="video-platform-icon" style="background:${v.platform==='youtube'?'#ff4444':'#0f9d58'}">${v.platform==='youtube'?'▶':'📁'}</div><div style="flex:1"><div style="font-weight:600;font-size:.9rem">${v.title}</div><div style="font-size:.78rem;color:var(--text-muted)">${v.platform==='youtube'?'YouTube':'Google Drive'}</div></div><div class="item-actions"><button class="btn btn-xs btn-info" onclick="playVideo('${v.id}')"><i class="fas fa-play"></i></button><button class="btn btn-xs btn-secondary" onclick="editVideo('${v.id}','${key}')"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteVideo('${v.id}','${key}')"><i class="fas fa-trash"></i></button></div></div>`).join(''):'<div class="empty-state"><i class="fas fa-video"></i><p>No video links yet. Add YouTube or Google Drive links!</p></div>'}
+
+function getYTEmbed(url){const match=url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/))([\w-]{11})/);return match?`https://www.youtube.com/embed/${match[1]}`:null}
+
+function openAddVideoModal(){
+  openGenericModal({title:'Add Video Link',fields:[
+    {key:'title',label:'Title',placeholder:'e.g. ENHYPEN Sweet Venom Fancam 4K'},
+    {key:'url',label:'URL (YouTube or Google Drive)',placeholder:'https://youtube.com/watch?v=...'},
+    {key:'platform',label:'Platform',type:'select',options:[{value:'youtube',label:'YouTube'},{value:'gdrive',label:'Google Drive'},{value:'other',label:'Other'}]}
+  ],onSave:v=>{if(!v.title||!v.url)return showToast('Title and URL required');const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!g)return;const key=`${g.id}_${S.settings.selectedEvent||'all'}`;if(!S.videoLinks[key])S.videoLinks[key]=[];S.videoLinks[key].push({id:'v_'+Date.now(),title:v.title,url:v.url,platform:v.platform});saveState();renderVideoLinks();showToast('Video link added!')}})
+}
+function playVideo(id){const allVids=Object.values(S.videoLinks).flat();const v=allVids.find(x=>x.id===id);if(!v)return;const embed=getYTEmbed(v.url);if(embed){window.open(v.url,'_blank')}else{window.open(v.url,'_blank')}}
+function editVideo(id,key){const v=S.videoLinks[key]?.find(x=>x.id===id);if(!v)return;openGenericModal({title:'Edit Video',fields:[{key:'title',label:'Title'},{key:'url',label:'URL'},{key:'platform',label:'Platform',type:'select',options:[{value:'youtube',label:'YouTube'},{value:'gdrive',label:'Google Drive'},{value:'other',label:'Other'}]}],data:{title:v.title,url:v.url,platform:v.platform},onDelete:()=>deleteVideo(id,key),onSave:vals=>{v.title=vals.title;v.url=vals.url;v.platform=vals.platform;saveState();renderVideoLinks();showToast('Updated!')}})}
+function deleteVideo(id,key){if(!confirm('Remove this video?'))return;S.videoLinks[key]=S.videoLinks[key].filter(x=>x.id!==id);saveState();renderVideoLinks();showToast('Removed')}
+
+// ====================== SETLIST ======================
+function renderSetlist(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);const el=document.getElementById('setlistContainer');const pl=document.getElementById('playlistContainer');
+  if(!el)return;
+  if(!e||!e.setlist?.length){el.innerHTML='<div class="empty-state"><i class="fas fa-music"></i><p>No setlist. Add songs!</p></div>';if(pl)pl.innerHTML='<div class="empty-state"><i class="fas fa-headphones"></i><p>Mark songs as played</p></div>';return}
+  el.innerHTML=e.setlist.map((s,i)=>`<div class="setlist-item ${s.played?'played':''}" onclick="toggleSong(${s.id})">
+    <div class="setlist-num ${s.played?'style="background:var(--success)"':''}">${i+1}</div>
+    <div style="flex:1"><div class="setlist-title">${s.title}</div></div>
+    <div style="display:flex;gap:4px;opacity:0;transition:.2s" class="song-actions">
+      <button class="btn btn-xs btn-secondary" onclick="event.stopPropagation();editSong(${s.id})" title="Edit"><i class="fas fa-edit"></i></button>
+      <button class="btn btn-xs btn-danger" onclick="event.stopPropagation();deleteSong(${s.id})" title="Delete"><i class="fas fa-trash"></i></button>
+    </div>
+    ${s.played?'<i class="fas fa-check" style="color:var(--success)"></i>':'<i class="far fa-circle" style="color:var(--text-muted)"></i>'}
+  </div>`).join('');
+  // CSS hover trick for song-actions
+  el.querySelectorAll('.setlist-item').forEach(item=>{item.addEventListener('mouseenter',()=>item.querySelector('.song-actions')&&(item.querySelector('.song-actions').style.opacity='1'));item.addEventListener('mouseleave',()=>item.querySelector('.song-actions')&&(item.querySelector('.song-actions').style.opacity='0'))});
+  const played=e.setlist.filter(s=>s.played);
+  if(pl)pl.innerHTML=played.length?`<div style="padding:14px;background:var(--bg-secondary);border-radius:11px"><div style="font-weight:600;margin-bottom:10px"><i class="fas fa-list"></i> Played (${played.length}/${e.setlist.length})</div>${played.map(s=>`<div style="padding:7px;border-bottom:1px solid var(--border)"><i class="fas fa-music" style="color:var(--accent-tertiary);margin-right:8px"></i>${s.title}</div>`).join('')}</div>`:'<div class="empty-state"><i class="fas fa-headphones"></i><p>Mark songs as played to generate playlist</p></div>'
+}
+function toggleSong(id){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);const s=e?.setlist.find(x=>x.id===id);if(s){s.played=!s.played;saveState();renderSetlist();if(s.played)showToast('🎵 '+s.title)}}
+function openAddSongModal(){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);if(!e)return showToast('Select an event first');openGenericModal({title:'Add Song',fields:[{key:'title',label:'Song Title',placeholder:'e.g. Sweet Venom'}],onSave:v=>{if(!v.title)return;if(!e.setlist)e.setlist=[];e.setlist.push({id:Date.now(),title:v.title,played:false});saveState();renderSetlist();showToast('Song added!')}})}
+function editSong(id){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);const s=e?.setlist.find(x=>x.id===id);if(!s)return;openGenericModal({title:'Edit Song',fields:[{key:'title',label:'Song Title'}],data:{title:s.title},onDelete:()=>deleteSong(id),onSave:v=>{s.title=v.title;saveState();renderSetlist();showToast('Updated!')}})}
+function deleteSong(id){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);if(!e)return;e.setlist=e.setlist.filter(s=>s.id!==id);saveState();renderSetlist()}
+
+// ====================== TRIP LEGS ======================
+function renderTripLegs(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const e=g?.events.find(x=>x.id===S.settings.selectedEvent);const el=document.getElementById('tripLegsContainer');if(!el)return;
+  const legs=e?.tripLegs||[];
+  const modeIcon={flight:'fa-plane',train:'fa-train',bus:'fa-bus',ship:'fa-ship'};
+  el.innerHTML=legs.map(l=>`<div class="trip-leg"><div class="trip-leg-icon"><i class="fas ${modeIcon[l.mode]||'fa-plane'}"></i></div><div style="flex:1"><div style="font-weight:600">${l.from} → ${l.to}</div><div style="font-size:.83rem;color:var(--text-secondary)">${fmtDate(l.date)} · ${formatMoney(l.cost)}</div></div><div class="item-actions"><button class="btn btn-xs btn-secondary" onclick="editTripLeg(${l.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteTripLeg(${l.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="text-align:center;color:var(--text-muted);padding:14px">No legs yet. Click Add Leg!</p>'
+}
+function openAddTripLegModal(){const e=currentEvent();if(!e)return showToast('Select an event first');openGenericModal({title:'Add Trip Leg',fields:[{key:'from',label:'From',placeholder:'Jakarta (CGK)'},{key:'to',label:'To',placeholder:'Seoul (ICN)'},{key:'mode',label:'Mode',type:'select',options:[{value:'flight',label:'✈ Flight'},{value:'train',label:'🚄 Train'},{value:'bus',label:'🚌 Bus'},{value:'ship',label:'🚢 Ship'}]},{key:'date',label:'Date',type:'date'},{key:'cost',label:'Cost (USD)',type:'number'}],onSave:v=>{if(!e.tripLegs)e.tripLegs=[];e.tripLegs.push({id:Date.now(),from:v.from,to:v.to,mode:v.mode,date:v.date,cost:parseFloat(v.cost)||0});saveState();renderTripLegs();showToast('Leg added!')}})}
+function editTripLeg(id){const e=currentEvent();const l=e?.tripLegs?.find(x=>x.id===id);if(!l)return;openGenericModal({title:'Edit Trip Leg',fields:[{key:'from',label:'From'},{key:'to',label:'To'},{key:'mode',label:'Mode',type:'select',options:[{value:'flight',label:'✈ Flight'},{value:'train',label:'🚄 Train'},{value:'bus',label:'🚌 Bus'},{value:'ship',label:'🚢 Ship'}]},{key:'date',label:'Date',type:'date'},{key:'cost',label:'Cost (USD)',type:'number'}],data:{from:l.from,to:l.to,mode:l.mode,date:l.date,cost:l.cost},onDelete:()=>deleteTripLeg(id),onSave:v=>{l.from=v.from;l.to=v.to;l.mode=v.mode;l.date=v.date;l.cost=parseFloat(v.cost)||0;saveState();renderTripLegs();showToast('Updated!')}})}
+function deleteTripLeg(id){const e=currentEvent();if(!e)return;e.tripLegs=e.tripLegs.filter(l=>l.id!==id);saveState();renderTripLegs()}
+function currentEvent(){const g=S.groups.find(x=>x.id===S.settings.selectedGroup);return g?.events.find(x=>x.id===S.settings.selectedEvent)||null}
+
+// ====================== BUDDIES ======================
+function renderBuddiesList(){const el=document.getElementById('buddiesList');if(!el)return;el.innerHTML=S.buddies.map(b=>`<div class="buddy-card"><div class="buddy-avatar">${b.avatar}</div><div style="flex:1"><div style="font-weight:600">${b.name}</div><div style="font-size:.8rem;color:var(--text-muted)">${b.events.length} events together</div></div><div class="item-actions"><button class="btn btn-xs btn-secondary" onclick="editBuddy(${b.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteBuddy(${b.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="text-align:center;color:var(--text-muted)">No buddies yet</p>'}
+function renderSplitBill(){const el=document.getElementById('splitBill');const g=S.groups.find(x=>x.id===S.settings.selectedGroup);if(!el||!g)return;const total=g.events.reduce((s,e)=>s+(e.budget?.total||0),0);const per=S.buddies.length>0?total/(S.buddies.length+1):total;el.innerHTML=`<div style="text-align:center;padding:14px;background:var(--bg-secondary);border-radius:11px;margin-bottom:14px"><div style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif">${formatMoney(total)}</div><div style="font-size:.85rem;color:var(--text-secondary)">Total Group Cost</div></div><div style="font-size:.9rem;font-weight:600;margin-bottom:10px">Per person: ${formatMoney(per)}</div>${S.buddies.map(b=>`<div style="padding:9px;background:var(--bg-secondary);border-radius:8px;margin-bottom:5px;display:flex;justify-content:space-between"><span>${b.avatar} ${b.name}</span><span style="font-weight:600">${formatMoney(per)}</span></div>`).join('')||'<p style="color:var(--text-muted)">Add buddies to split bill</p>'}`}
+function openAddBuddyModal(){openGenericModal({title:'Add Concert Buddy',fields:[{key:'name',label:'Name',placeholder:'e.g. Sarah'},{key:'avatar',label:'Avatar Emoji',placeholder:'👩'}],onSave:v=>{if(!v.name)return showToast('Name required');S.buddies.push({id:Date.now(),name:v.name,avatar:v.avatar||'👤',events:[]});saveState();renderBuddiesList();renderSplitBill();renderBuddyModal();showToast('Buddy added!')}})}
+function editBuddy(id){const b=S.buddies.find(x=>x.id===id);if(!b)return;openGenericModal({title:'Edit Buddy',fields:[{key:'name',label:'Name'},{key:'avatar',label:'Avatar Emoji'}],data:{name:b.name,avatar:b.avatar},onDelete:()=>deleteBuddy(id),onSave:v=>{b.name=v.name;b.avatar=v.avatar;saveState();renderBuddiesList();renderSplitBill();renderBuddyModal();showToast('Updated!')}})}
+function deleteBuddy(id){if(!confirm('Remove buddy?'))return;S.buddies=S.buddies.filter(b=>b.id!==id);saveState();renderBuddiesList();renderSplitBill()}
+function renderBuddyModal(){const el=document.getElementById('buddyModalList');if(!el)return;el.innerHTML=S.buddies.map(b=>`<div class="buddy-card"><div class="buddy-avatar">${b.avatar}</div><div style="flex:1"><div style="font-weight:600">${b.name}</div><div style="font-size:.8rem;color:var(--text-muted)">${b.events.length} events together</div></div><button class="btn btn-xs btn-secondary" onclick="editBuddy(${b.id})"><i class="fas fa-edit"></i></button></div>`).join('')||'<p style="text-align:center;color:var(--text-muted)">No buddies yet</p>'}
+
+// ====================== FAN PROJECTS ======================
+function renderFanProjects(){const el=document.getElementById('fanProjects');if(!el)return;el.innerHTML=S.fanProjects.map(p=>{const raised=p.contributions.reduce((s,c)=>s+c.amount,0);return`<div style="padding:14px;background:var(--bg-secondary);border-radius:11px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div><div style="font-weight:600">${p.name}</div><div style="font-size:.83rem;color:var(--text-secondary)">${p.description}</div></div><div style="display:flex;gap:5px"><button class="btn btn-xs btn-secondary" onclick="editFanProject(${p.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteFanProject(${p.id})"><i class="fas fa-trash"></i></button></div></div><div style="display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:6px"><span>Raised: <strong>${formatMoney(raised)}</strong></span><span>Target: ${formatMoney(p.total)}</span></div><div class="budget-bar"><div class="budget-progress" style="width:${Math.min(100,(raised/p.total)*100)}%"></div></div></div>`}).join('')||'<p style="text-align:center;color:var(--text-muted)">No fan projects yet</p>'}
+function openAddFanProjectModal(){openGenericModal({title:'Add Fan Project',fields:[{key:'name',label:'Project Name',placeholder:'e.g. Lightstick Wave'},{key:'description',label:'Description',type:'textarea',placeholder:'What is this project about?'},{key:'total',label:'Target Amount (USD)',type:'number'}],onSave:v=>{if(!v.name)return;S.fanProjects.push({id:Date.now(),name:v.name,description:v.description,contributions:[],total:parseFloat(v.total)||100});saveState();renderFanProjects();showToast('Project created!')}})}
+function editFanProject(id){const p=S.fanProjects.find(x=>x.id===id);if(!p)return;openGenericModal({title:'Edit Fan Project',fields:[{key:'name',label:'Name'},{key:'description',label:'Description',type:'textarea'},{key:'total',label:'Target (USD)',type:'number'}],data:{name:p.name,description:p.description,total:p.total},onDelete:()=>deleteFanProject(id),onSave:v=>{p.name=v.name;p.description=v.description;p.total=parseFloat(v.total)||p.total;saveState();renderFanProjects();showToast('Updated!')}})}
+function deleteFanProject(id){if(!confirm('Delete project?'))return;S.fanProjects=S.fanProjects.filter(p=>p.id!==id);saveState();renderFanProjects()}
+
+// ====================== WAR ROOM ======================
+function renderWarCountdown(){const el=document.getElementById('warTimer');if(!el)return;const target=new Date('2027-01-15T10:00:00');const now=new Date();const diff=target-now;if(diff>0){const d=Math.floor(diff/864e5);const h=Math.floor((diff%864e5)/36e5);const m=Math.floor((diff%36e5)/6e4);const s=Math.floor((diff%6e4)/1e3);el.textContent=`${String(d).padStart(2,'0')}:${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}else{el.textContent='SALE LIVE!'}}
+function renderPresaleCodes(){const el=document.getElementById('presaleCodes');if(!el)return;el.innerHTML=S.presaleCodes.map(c=>`<div class="presale-item"><div><div style="font-weight:600">${c.platform}</div><div style="font-size:.78rem;color:var(--text-muted)">${c.event}</div></div><div style="display:flex;align-items:center;gap:8px"><span class="code-value" onclick="this.classList.toggle('revealed')">${c.code}</span><div class="item-actions"><button class="btn btn-xs btn-secondary" onclick="editPresaleCode(${c.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deletePresaleCode(${c.id})"><i class="fas fa-trash"></i></button></div></div></div>`).join('')||'<p style="color:var(--text-muted)">No codes saved</p>'}
+function openAddPresaleModal(){openGenericModal({title:'Add Presale Code',fields:[{key:'platform',label:'Platform',placeholder:'Weverse'},{key:'code',label:'Code',placeholder:'EARLYBIRD2027'},{key:'event',label:'Event',placeholder:'World Tour'}],onSave:v=>{if(!v.platform||!v.code)return;S.presaleCodes.push({id:Date.now(),platform:v.platform,code:v.code,event:v.event||'General'});saveState();renderPresaleCodes();showToast('Code saved!')}})}
+function editPresaleCode(id){const c=S.presaleCodes.find(x=>x.id===id);if(!c)return;openGenericModal({title:'Edit Presale Code',fields:[{key:'platform',label:'Platform'},{key:'code',label:'Code'},{key:'event',label:'Event'}],data:{platform:c.platform,code:c.code,event:c.event},onDelete:()=>deletePresaleCode(id),onSave:v=>{c.platform=v.platform;c.code=v.code;c.event=v.event;saveState();renderPresaleCodes();showToast('Updated!')}})}
+function deletePresaleCode(id){if(!confirm('Delete?'))return;S.presaleCodes=S.presaleCodes.filter(x=>x.id!==id);saveState();renderPresaleCodes()}
+
+function renderPaymentMethods(){const el=document.getElementById('paymentMethods');if(!el)return;el.innerHTML=S.paymentMethods.map(p=>`<div style="padding:10px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">${p.name}</div><div style="font-size:.78rem;color:var(--text-muted)">${p.type}${p.last4?' •••• '+p.last4:''}</div></div><div style="display:flex;gap:5px;align-items:center"><span class="badge" style="background:${p.type==='primary'?'var(--success)':'var(--accent-primary)'}">${p.type}</span><button class="btn btn-xs btn-secondary" onclick="editPayment(${p.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deletePayment(${p.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="color:var(--text-muted)">No payment methods</p>'}
+function openAddPaymentModal(){openGenericModal({title:'Add Payment Method',fields:[{key:'name',label:'Card/Wallet Name',placeholder:'BCA Credit Card'},{key:'type',label:'Type',type:'select',options:[{value:'primary',label:'Primary'},{value:'backup',label:'Backup'},{value:'ewallet',label:'E-Wallet'}]},{key:'last4',label:'Last 4 digits (optional)',placeholder:'1234'}],onSave:v=>{if(!v.name)return;S.paymentMethods.push({id:Date.now(),name:v.name,type:v.type,last4:v.last4});saveState();renderPaymentMethods();showToast('Added!')}})}
+function editPayment(id){const p=S.paymentMethods.find(x=>x.id===id);if(!p)return;openGenericModal({title:'Edit Payment',fields:[{key:'name',label:'Name'},{key:'type',label:'Type',type:'select',options:[{value:'primary',label:'Primary'},{value:'backup',label:'Backup'},{value:'ewallet',label:'E-Wallet'}]},{key:'last4',label:'Last 4 digits'}],data:{name:p.name,type:p.type,last4:p.last4},onDelete:()=>deletePayment(id),onSave:v=>{p.name=v.name;p.type=v.type;p.last4=v.last4;saveState();renderPaymentMethods();showToast('Updated!')}})}
+function deletePayment(id){if(!confirm('Delete?'))return;S.paymentMethods=S.paymentMethods.filter(x=>x.id!==id);saveState();renderPaymentMethods()}
+
+function renderPlatformNotes(){const el=document.getElementById('platformNotes');if(!el)return;el.innerHTML=S.platformNotes.map(p=>`<div style="padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:start"><div><div style="font-weight:600">${p.platform}</div><div style="font-size:.83rem;color:var(--text-secondary)">@${p.username}</div><div style="font-size:.78rem;color:var(--text-muted);margin-top:3px"><i class="fas fa-sticky-note"></i> ${p.notes}</div></div><div style="display:flex;gap:5px"><button class="btn btn-xs btn-secondary" onclick="editPlatform(${p.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deletePlatform(${p.id})"><i class="fas fa-trash"></i></button></div></div></div>`).join('')||'<p style="color:var(--text-muted)">No platform notes</p>'}
+function openAddPlatformModal(){openGenericModal({title:'Add Platform Note',fields:[{key:'platform',label:'Platform',placeholder:'Ticket.com'},{key:'username',label:'Username',placeholder:'@myusername'},{key:'notes',label:'Notes',type:'textarea',placeholder:'Use incognito mode, VPN, etc.'}],onSave:v=>{if(!v.platform)return;S.platformNotes.push({id:Date.now(),platform:v.platform,username:v.username,notes:v.notes});saveState();renderPlatformNotes();showToast('Note added!')}})}
+function editPlatform(id){const p=S.platformNotes.find(x=>x.id===id);if(!p)return;openGenericModal({title:'Edit Platform Note',fields:[{key:'platform',label:'Platform'},{key:'username',label:'Username'},{key:'notes',label:'Notes',type:'textarea'}],data:{platform:p.platform,username:p.username,notes:p.notes},onDelete:()=>deletePlatform(id),onSave:v=>{p.platform=v.platform;p.username=v.username;p.notes=v.notes;saveState();renderPlatformNotes();showToast('Updated!')}})}
+function deletePlatform(id){if(!confirm('Delete?'))return;S.platformNotes=S.platformNotes.filter(x=>x.id!==id);saveState();renderPlatformNotes()}
+
+// ====================== VISA & DOCS ======================
+function openVisaModal(){renderDocs();renderVacc();openModal('visaModal')}
+function renderDocs(){const el=document.getElementById('docList');if(!el)return;el.innerHTML=S.documents.map(d=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px"><div><div style="font-weight:600">${d.name}</div>${d.expiry?`<div style="font-size:.77rem;color:var(--text-muted)">Exp: ${d.expiry}</div>`:''}</div><div style="display:flex;gap:6px;align-items:center"><span class="badge" style="background:${d.status==='valid'?'var(--success)':d.status==='processing'?'var(--info)':'var(--warning)'};cursor:pointer" onclick="cycleDocStatus(${d.id})">${d.status}</span><button class="btn btn-xs btn-secondary" onclick="editDoc(${d.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteDoc(${d.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="color:var(--text-muted)">No documents</p>'}
+function cycleDocStatus(id){const d=S.documents.find(x=>x.id===id);if(!d)return;const st=['needed','processing','valid'];d.status=st[(st.indexOf(d.status)+1)%3];saveState();renderDocs();showToast(`${d.name}: ${d.status}`)}
+function openAddDocModal(){openGenericModal({title:'Add Document',fields:[{key:'name',label:'Document Name',placeholder:'Passport'},{key:'status',label:'Status',type:'select',options:[{value:'needed',label:'Needed'},{value:'processing',label:'Processing'},{value:'valid',label:'Valid'}]},{key:'expiry',label:'Expiry Date',type:'date'}],onSave:v=>{if(!v.name)return;S.documents.push({id:Date.now(),name:v.name,status:v.status,expiry:v.expiry});saveState();renderDocs();showToast('Document added!')}})}
+function editDoc(id){const d=S.documents.find(x=>x.id===id);if(!d)return;openGenericModal({title:'Edit Document',fields:[{key:'name',label:'Document Name'},{key:'status',label:'Status',type:'select',options:[{value:'needed',label:'Needed'},{value:'processing',label:'Processing'},{value:'valid',label:'Valid'}]},{key:'expiry',label:'Expiry Date',type:'date'}],data:{name:d.name,status:d.status,expiry:d.expiry},onDelete:()=>deleteDoc(id),onSave:v=>{d.name=v.name;d.status=v.status;d.expiry=v.expiry;saveState();renderDocs();showToast('Updated!')}})}
+function deleteDoc(id){if(!confirm('Delete?'))return;S.documents=S.documents.filter(x=>x.id!==id);saveState();renderDocs()}
+function renderVacc(){const el=document.getElementById('vaccList');if(!el)return;el.innerHTML=S.vaccinations.map(v=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:var(--bg-secondary);border-radius:8px;margin-bottom:6px"><div><div style="font-weight:600">${v.name}</div>${v.date?`<div style="font-size:.77rem;color:var(--text-muted)">Done: ${v.date}</div>`:''}</div><div style="display:flex;gap:5px;align-items:center"><span class="badge" style="background:${v.status==='completed'?'var(--success)':'var(--warning)'}">${v.status}</span><button class="btn btn-xs btn-secondary" onclick="editVacc(${v.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteVacc(${v.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="color:var(--text-muted)">No vaccinations</p>'}
+function openAddVaccModal(){openGenericModal({title:'Add Vaccination',fields:[{key:'name',label:'Vaccine Name',placeholder:'COVID-19'},{key:'status',label:'Status',type:'select',options:[{value:'needed',label:'Needed'},{value:'completed',label:'Completed'}]},{key:'date',label:'Date',type:'date'}],onSave:v=>{if(!v.name)return;S.vaccinations.push({id:Date.now(),name:v.name,status:v.status,date:v.date});saveState();renderVacc();showToast('Added!')}})}
+function editVacc(id){const v=S.vaccinations.find(x=>x.id===id);if(!v)return;openGenericModal({title:'Edit Vaccination',fields:[{key:'name',label:'Vaccine Name'},{key:'status',label:'Status',type:'select',options:[{value:'needed',label:'Needed'},{value:'completed',label:'Completed'}]},{key:'date',label:'Date',type:'date'}],data:{name:v.name,status:v.status,date:v.date},onDelete:()=>deleteVacc(id),onSave:vals=>{v.name=vals.name;v.status=vals.status;v.date=vals.date;saveState();renderVacc();showToast('Updated!')}})}
+function deleteVacc(id){if(!confirm('Delete?'))return;S.vaccinations=S.vaccinations.filter(x=>x.id!==id);saveState();renderVacc()}
+
+// ====================== RESALE MARKET ======================
+function renderResaleModal(){renderResaleTable();renderScamList()}
+function renderResaleTable(){const el=document.getElementById('resaleTable');if(!el)return;el.innerHTML=`<table class="comp-table"><thead><tr><th>Event</th><th>Platform</th><th>Price</th><th>Original</th><th>Trend</th><th>Seller</th><th></th></tr></thead><tbody>${S.resaleListings.map(l=>`<tr><td>${l.event}</td><td>${l.platform}</td><td>${formatMoney(l.price)}</td><td>${formatMoney(l.original)}</td><td style="color:${l.trend==='up'?'var(--danger)':'var(--success)'}">${l.trend==='up'?'↑':' ↓'}${Math.abs(Math.round((l.price-l.original)/l.original*100))}%</td><td><span class="badge" style="background:${l.seller==='Trusted'?'var(--success)':'var(--warning)'}">${l.seller}</span></td><td><button class="btn btn-xs btn-secondary" onclick="editResale(${l.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteResale(${l.id})"><i class="fas fa-trash"></i></button></td></tr>`).join('')}</tbody></table>`}
+function openAddResaleModal(){openGenericModal({title:'Add Resale Listing',fields:[{key:'event',label:'Event',placeholder:'ENHYPEN Jakarta'},{key:'platform',label:'Platform',placeholder:'Viagogo'},{key:'price',label:'Asking Price (USD)',type:'number'},{key:'original',label:'Original Price (USD)',type:'number'},{key:'seller',label:'Seller Trust',type:'select',options:[{value:'Trusted',label:'Trusted'},{value:'New',label:'New'},{value:'Suspicious',label:'Suspicious'}]}],onSave:v=>{S.resaleListings.push({id:Date.now(),event:v.event,platform:v.platform,price:parseFloat(v.price)||0,original:parseFloat(v.original)||0,trend:parseFloat(v.price)>parseFloat(v.original)?'up':'down',seller:v.seller});saveState();renderResaleTable();showToast('Added!')}})}
+function editResale(id){const l=S.resaleListings.find(x=>x.id===id);if(!l)return;openGenericModal({title:'Edit Resale Listing',fields:[{key:'event',label:'Event'},{key:'platform',label:'Platform'},{key:'price',label:'Price (USD)',type:'number'},{key:'original',label:'Original (USD)',type:'number'},{key:'seller',label:'Seller Trust',type:'select',options:[{value:'Trusted',label:'Trusted'},{value:'New',label:'New'},{value:'Suspicious',label:'Suspicious'}]}],data:{event:l.event,platform:l.platform,price:l.price,original:l.original,seller:l.seller},onDelete:()=>deleteResale(id),onSave:v=>{l.event=v.event;l.platform=v.platform;l.price=parseFloat(v.price)||0;l.original=parseFloat(v.original)||0;l.trend=l.price>l.original?'up':'down';l.seller=v.seller;saveState();renderResaleTable();showToast('Updated!')}})}
+function deleteResale(id){if(!confirm('Delete?'))return;S.resaleListings=S.resaleListings.filter(x=>x.id!==id);saveState();renderResaleTable()}
+function renderScamList(){const el=document.getElementById('scamList');if(!el)return;el.innerHTML=S.scams.map(s=>`<div style="padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px;border-left:3px solid var(--danger)"><div style="display:flex;justify-content:space-between"><div><div style="font-weight:600;color:var(--danger)"><i class="fas fa-exclamation-triangle"></i> ${s.seller}</div><div style="font-size:.83rem;color:var(--text-secondary)">${s.platform} · ${s.reason} · ${s.reports} reports</div></div><button class="btn btn-xs btn-danger" onclick="deleteScam(${s.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="color:var(--text-muted)">No scam reports</p>'}
+function openAddScamModal(){openGenericModal({title:'Report Scam',fields:[{key:'seller',label:'Seller Username',placeholder:'@seller_name'},{key:'platform',label:'Platform',placeholder:'Instagram'},{key:'reason',label:'Reason',type:'textarea',placeholder:'What happened?'},{key:'reports',label:'Number of Reports',type:'number'}],onSave:v=>{if(!v.seller)return;S.scams.push({id:Date.now(),seller:v.seller,platform:v.platform,reason:v.reason,reports:parseInt(v.reports)||1});saveState();renderScamList();showToast('Scam reported!')}})}
+function deleteScam(id){if(!confirm('Delete?'))return;S.scams=S.scams.filter(x=>x.id!==id);saveState();renderScamList()}
+
+// ====================== MEMORIES ======================
+function renderMemoryVault(){
+  const tl=document.getElementById('memTimelineList');const hl=document.getElementById('memHighlightsList');const ex=document.getElementById('memExpenseData');
+  if(tl)tl.innerHTML=S.memories.map(m=>`<div class="memory-item" onclick="editMemory(${m.id})"><div style="font-size:.78rem;color:var(--text-muted);margin-bottom:3px">${fmtDate(m.date)}</div><div style="font-weight:600;margin-bottom:4px">${m.title}</div><div style="font-size:.83rem;color:var(--text-secondary)">${m.note||''}</div></div>`).join('')||'<div class="empty-state"><i class="fas fa-camera-retro"></i><p>No memories yet. Add your first memory!</p></div>';
+  if(hl)hl.innerHTML=`<div class="grid grid-3"><div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">🏆</div><div style="font-weight:600">Best Moment</div><div style="font-size:.83rem;color:var(--text-secondary)">${S.memories[0]?.title||'Not yet'}</div></div><div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">📸</div><div style="font-weight:600">Total Memories</div><div style="font-size:.83rem;color:var(--text-secondary)">${S.memories.length}</div></div><div class="card" style="text-align:center"><div style="font-size:2.5rem;margin-bottom:8px">🌍</div><div style="font-weight:600">Countries Visited</div><div style="font-size:.83rem;color:var(--text-secondary)">${new Set(S.groups.flatMap(g=>g.events.filter(e=>e.location).map(e=>e.location.split(',').pop().trim()))).size}</div></div></div>`;
+  if(ex){const total=S.groups.reduce((s,g)=>s+g.events.reduce((ss,e)=>ss+(e.budget?.total||0),0),0);ex.innerHTML=`<div class="card"><div style="text-align:center;padding:18px"><div style="font-size:2rem;font-weight:700;font-family:'Playfair Display',serif">${formatMoney(total)}</div><div style="color:var(--text-secondary);margin-top:6px">Lifetime Spending</div></div></div>`}
+}
+function openAddMemoryModal(){openGenericModal({title:'Add Memory',fields:[{key:'title',label:'Memory Title',placeholder:'ENHYPEN Jakarta — Day 1'},{key:'date',label:'Date',type:'date'},{key:'note',label:'Note / Story',type:'textarea',placeholder:'Tell the story of this memory...'}],onSave:v=>{if(!v.title)return;S.memories.unshift({id:Date.now(),title:v.title,date:v.date,note:v.note});saveState();renderMemoryVault();showToast('Memory saved!')}})}
+function editMemory(id){const m=S.memories.find(x=>x.id===id);if(!m)return;openGenericModal({title:'Edit Memory',fields:[{key:'title',label:'Title'},{key:'date',label:'Date',type:'date'},{key:'note',label:'Note / Story',type:'textarea'}],data:{title:m.title,date:m.date,note:m.note},onDelete:()=>deleteMemory(id),onSave:v=>{m.title=v.title;m.date=v.date;m.note=v.note;saveState();renderMemoryVault();showToast('Memory updated!')}})}
+function deleteMemory(id){if(!confirm('Delete memory?'))return;S.memories=S.memories.filter(x=>x.id!==id);saveState();renderMemoryVault()}
+
+// ====================== MAP PINS ======================
+function renderMapPins(){
+  const layer=document.getElementById('mapPinsLayer');const list=document.getElementById('mapPinsList');if(!layer)return;
+  layer.innerHTML=S.mapPins.map(p=>`<div class="map-pin ${p.status}" style="left:${p.x}%;top:${p.y}%;z-index:5" title="${p.city}" onclick="editPin(${p.id})"><title>${p.city}</title></div>`).join('');
+  if(list)list.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">${S.mapPins.map(p=>`<div style="display:flex;align-items:center;gap:6px;padding:5px 10px;background:var(--bg-secondary);border-radius:8px;font-size:.83rem"><span style="width:9px;height:9px;border-radius:50%;background:${p.status==='visited'?'var(--success)':p.status==='planned'?'var(--warning)':'var(--danger)'};display:inline-block"></span>${p.city}<button class="btn btn-xs btn-secondary" onclick="editPin(${p.id})" style="padding:1px 5px"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deletePin(${p.id})" style="padding:1px 5px"><i class="fas fa-trash"></i></button></div>`).join('')}</div>`
+}
+function openAddPinModal(){openGenericModal({title:'Add Map Pin',fields:[{key:'city',label:'City Name',placeholder:'e.g. Bangkok'},{key:'status',label:'Status',type:'select',options:[{value:'visited',label:'Visited'},{value:'planned',label:'Planned'},{value:'wishlist',label:'Wishlist'}]},{key:'x',label:'X Position % (0-100)',type:'number',placeholder:'50'},{key:'y',label:'Y Position % (0-100)',type:'number',placeholder:'30'}],onSave:v=>{if(!v.city)return;S.mapPins.push({id:Date.now(),city:v.city,status:v.status,x:parseFloat(v.x)||50,y:parseFloat(v.y)||30});saveState();renderMapPins();showToast('Pin added!')}})}
+function editPin(id){const p=S.mapPins.find(x=>x.id===id);if(!p)return;openGenericModal({title:'Edit Pin — '+p.city,fields:[{key:'city',label:'City'},{key:'status',label:'Status',type:'select',options:[{value:'visited',label:'Visited'},{value:'planned',label:'Planned'},{value:'wishlist',label:'Wishlist'}]}],data:{city:p.city,status:p.status},onDelete:()=>deletePin(id),onSave:v=>{p.city=v.city;p.status=v.status;saveState();renderMapPins();showToast('Updated!')}})}
+function deletePin(id){if(!confirm('Delete pin?'))return;S.mapPins=S.mapPins.filter(x=>x.id!==id);saveState();renderMapPins()}
+
+// ====================== SMART ALERTS ======================
+function renderAlerts(){const el=document.getElementById('alertsList');if(!el)return;el.innerHTML=S.smartAlerts.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:11px;background:var(--bg-secondary);border-radius:9px;margin-bottom:7px"><div style="font-size:.88rem;flex:1">${a.message}</div><div style="display:flex;gap:7px;align-items:center"><div class="toggle-switch ${a.active?'on':''}" onclick="toggleAlert(${a.id})"></div><button class="btn btn-xs btn-secondary" onclick="editAlert(${a.id})"><i class="fas fa-edit"></i></button><button class="btn btn-xs btn-danger" onclick="deleteAlert(${a.id})"><i class="fas fa-trash"></i></button></div></div>`).join('')||'<p style="color:var(--text-muted)">No alerts</p>'}
+function toggleAlert(id){const a=S.smartAlerts.find(x=>x.id===id);if(a){a.active=!a.active;saveState();renderAlerts()}}
+function openAddAlertModal(){openGenericModal({title:'Add Smart Alert',fields:[{key:'message',label:'Alert Message',placeholder:'H-7: Check weather & prepare outfit'}],onSave:v=>{if(!v.message)return;S.smartAlerts.push({id:Date.now(),message:v.message,active:true});saveState();renderAlerts();showToast('Alert added!')}})}
+function editAlert(id){const a=S.smartAlerts.find(x=>x.id===id);if(!a)return;openGenericModal({title:'Edit Alert',fields:[{key:'message',label:'Message',type:'textarea'}],data:{message:a.message},onDelete:()=>deleteAlert(id),onSave:v=>{a.message=v.message;saveState();renderAlerts();showToast('Updated!')}})}
+function deleteAlert(id){if(!confirm('Delete alert?'))return;S.smartAlerts=S.smartAlerts.filter(x=>x.id!==id);saveState();renderAlerts()}
+
+// ====================== REVIEW & COMPARE ======================
+function renderReviewForm(){
+  const el=document.getElementById('reviewForm');if(!el)return;
+  const e=currentEvent();
+  if(!e){el.innerHTML='<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Select a completed event</p></div>';return}
+  if(e.status!=='completed'){el.innerHTML='<div class="empty-state"><i class="fas fa-lock"></i><p>Mark event as completed to review</p></div>';return}
+  el.innerHTML=`<div style="margin-bottom:14px"><label style="display:block;margin-bottom:6px;font-weight:500">Rating</label><div class="star-rating">${[1,2,3,4,5].map(i=>`<span class="star ${(e.review?.rating||0)>=i?'active':''}" onclick="rateEvent(${i})">★</span>`).join('')}</div></div>
+  <div class="form-group"><label class="form-label">Review</label><textarea class="form-textarea" id="reviewText" placeholder="Share your experience!">${e.review?.text||''}</textarea></div>
+  <div class="form-group"><label class="form-label">Value for money</label><select class="form-select" id="reviewValue"><option ${e.review?.value==='worth'?'selected':''} value="worth">Worth every penny!</option><option ${e.review?.value==='overpriced'?'selected':''} value="overpriced">Overpriced</option><option ${e.review?.value==='best'?'selected':''} value="best">Best deal ever</option></select></div>
+  <button class="btn btn-primary" style="width:100%" onclick="saveReview()"><i class="fas fa-save"></i> Save Review</button>`
+}
+function rateEvent(r){const e=currentEvent();if(!e)return;if(!e.review)e.review={};e.review.rating=r;saveState();renderReviewForm()}
+function saveReview(){const e=currentEvent();if(!e)return;if(!e.review)e.review={};e.review.text=document.getElementById('reviewText')?.value;e.review.value=document.getElementById('reviewValue')?.value;e.review.date=new Date().toISOString().split('T')[0];saveState();renderReviewForm();renderComparison();showToast('Review saved!')}
+function renderComparison(){const el=document.getElementById('comparisonContainer');if(!el)return;const reviewed=S.groups.flatMap(g=>g.events.filter(e=>e.review).map(e=>({...e,group:g.name})));if(reviewed.length<2){el.innerHTML='<div class="empty-state"><i class="fas fa-balance-scale"></i><p>Need 2+ reviewed events</p></div>';return}el.innerHTML=`<table class="comp-table"><thead><tr><th>Event</th><th>Rating</th><th>Value</th><th>Cost</th></tr></thead><tbody>${reviewed.map(e=>`<tr><td><strong>${e.name}</strong><br><small>${e.group}</small></td><td>${'★'.repeat(e.review.rating||0)}${'☆'.repeat(5-(e.review.rating||0))}</td><td>${e.review.value||'–'}</td><td>${formatMoney(e.budget?.total||0)}</td></tr>`).join('')}</tbody></table>`}
+
+// ====================== TIMELINE ======================
+function renderGroupTimeline(){
+  const g=S.groups.find(x=>x.id===S.settings.selectedGroup);const el=document.getElementById('groupTimeline');if(!el||!g)return;
+  const sorted=[...g.events].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  el.innerHTML=sorted.map(e=>`<div class="timeline-item ${e.status==='completed'?'completed':''}"><div class="timeline-date">${fmtDate(e.date)} ${e.time?'· '+e.time:''}</div><div class="timeline-title">${e.name}</div><div class="timeline-desc"><i class="fas fa-map-marker-alt"></i> ${e.venue||'TBA'} · ${formatMoney(e.budget?.total||0)} · <span class="badge" style="font-size:.7rem">${e.status}</span></div></div>`).join('')||'<p style="color:var(--text-muted)">No events yet</p>'
+}
+
+// ====================== SAFETY ======================
+function triggerSOS(){if(!confirm('Send emergency alert?'))return;navigator.geolocation?.getCurrentPosition(pos=>{showToast(`🚨 SOS sent! Location: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`);addNotif('SOS Alert','Emergency alert sent with location','fa-exclamation-triangle')},()=>{showToast('🚨 SOS sent (no location)');addNotif('SOS Alert','Emergency alert sent','fa-exclamation-triangle')})}
+function renderNearby(){const el=document.getElementById('nearbyFacilities');const ec=document.getElementById('embassyContacts');if(el)el.innerHTML=`<div style="padding:10px;background:var(--bg-secondary);border-radius:8px;margin-bottom:6px"><div style="font-weight:600"><i class="fas fa-hospital" style="color:var(--danger)"></i> RS Siloam</div><div style="font-size:.82rem;color:var(--text-secondary)">2.3 km · Open 24h</div></div><div style="padding:10px;background:var(--bg-secondary);border-radius:8px;margin-bottom:6px"><div style="font-weight:600"><i class="fas fa-clinic-medical" style="color:var(--info)"></i> Kimia Farma</div><div style="font-size:.82rem;color:var(--text-secondary)">0.8 km · Open 24h</div></div>`;if(ec)ec.innerHTML=`<div style="padding:10px;background:var(--bg-secondary);border-radius:8px;margin-bottom:6px"><div style="font-weight:600">🇰🇷 Korean Embassy</div><div style="font-size:.82rem;color:var(--text-secondary)">+62-21-2967-7111</div></div><div style="padding:10px;background:var(--bg-secondary);border-radius:8px"><div style="font-weight:600">🇯🇵 Japanese Embassy</div><div style="font-size:.82rem;color:var(--text-secondary)">+62-21-2995-5800</div></div>`}
+let offline=false;
+function toggleOffline(){offline=!offline;const b=document.getElementById('offlineToggleBtn');if(b)b.innerHTML=offline?'<i class="fas fa-wifi-slash"></i> Offline':'<i class="fas fa-wifi"></i> Online';showToast(offline?'Offline mode on':'Back online')}
+let qInterval=null;
+function startQueue(){if(qInterval)return;qInterval=setInterval(()=>{qSecs++;const el=document.getElementById('queueTimer');if(el)el.textContent=`${String(Math.floor(qSecs/3600)).padStart(2,'0')}:${String(Math.floor((qSecs%3600)/60)).padStart(2,'0')}:${String(qSecs%60).padStart(2,'0')}`},1000);showToast('Timer started')}
+function stopQueue(){clearInterval(qInterval);qInterval=null;showToast('Timer stopped')}
+function resetQueue(){clearInterval(qInterval);qInterval=null;qSecs=0;const el=document.getElementById('queueTimer');if(el)el.textContent='00:00:00'}
+function shareMeeting(){showToast('Meeting point shared: '+(document.getElementById('meetingPoint')?.value||'–'))}
+
+// ====================== VENUE MAP ======================
+function addSeatMarker(){const c=document.getElementById('venueMap');if(!c)return;const s=document.createElement('div');s.className='venue-seat mine';s.style.left=Math.random()*80+10+'%';s.style.top=Math.random()*80+10+'%';s.title='My Seat';c.appendChild(s);showToast('Seat marked!')}
+
+// ====================== WEATHER ======================
+function renderWeather(){
+  const city=document.getElementById('weatherCitySelect')?.value||'jakarta';const el=document.getElementById('weatherContainer');if(!el)return;
+  const d=S.weatherData[city];if(!d)return;
+  el.innerHTML=`<div class="weather-widget"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="weather-temp">${d.temp}°C</div><div style="font-size:.88rem"><i class="fas ${d.icon}"></i> ${d.condition}</div></div><div style="text-align:right;font-size:.83rem"><div>Humidity: ${d.humidity}%</div><div>UV Index: ${d.uv}</div></div></div><div class="outfit-rec"><i class="fas fa-tshirt"></i> <strong>Outfit tip:</strong> ${d.outfit}</div></div>`
+}
+
+// ====================== ANALYTICS ======================
+function openStatsModal(){renderStats();openModal('statsModal')}
+function renderStats(){
+  const cats={ticket:0,flight:0,hotel:0,meals:0,transport:0,merch:0};let countries=new Set();let totalCost=0;
+  S.groups.forEach(g=>g.events.forEach(e=>{if(e.budget){cats.ticket+=e.budget.ticket||0;cats.flight+=e.budget.flight||0;cats.hotel+=e.budget.hotel||0;cats.meals+=e.budget.meals||0;cats.transport+=e.budget.transport||0;cats.merch+=e.budget.merch||0;totalCost+=e.budget.total||0}if(e.location)countries.add(e.location.split(',').pop().trim())}));
+  const maxCat=Math.max(...Object.values(cats),1);
+  const sc=document.getElementById('spendChart');if(sc)sc.innerHTML=Object.entries(cats).map(([k,v])=>`<div class="chart-bar" style="height:${(v/maxCat)*100}%"><div class="chart-bar-val">${formatMoney(v)}</div><div class="chart-bar-label">${k}</div></div>`).join('');
+  const ec=document.getElementById('eventsChart');if(ec){const years={};S.groups.flatMap(g=>g.events).forEach(e=>{const y=e.date?.slice(0,4)||'?';years[y]=(years[y]||0)+1});const maxY=Math.max(...Object.values(years),1);ec.innerHTML=Object.entries(years).sort().map(([y,c])=>`<div class="chart-bar" style="height:${(c/maxY)*100}%"><div class="chart-bar-val">${c}</div><div class="chart-bar-label">${y}</div></div>`).join('')}
+  const ls=document.getElementById('lifetimeStats');if(ls)ls.innerHTML=`<div class="stat-card"><div class="stat-value">${formatMoney(totalCost)}</div><div class="stat-label">Total Spent</div></div><div class="stat-card"><div class="stat-value">${countries.size}</div><div class="stat-label">Countries</div></div><div class="stat-card"><div class="stat-value">${S.groups.reduce((s,g)=>s+g.events.length,0)}</div><div class="stat-label">Events</div></div><div class="stat-card"><div class="stat-value">${S.groups.reduce((s,g)=>s+g.events.filter(e=>e.status==='completed').length,0)}</div><div class="stat-label">Completed</div></div>`
+}
+
+// ====================== NOTIFICATIONS ======================
+function addNotif(title,desc,icon='fa-bell'){S.notifications.unshift({id:Date.now(),title,desc,time:'Just now',read:false,icon});if(S.notifications.length>30)S.notifications.pop();saveState();renderNotifications()}
+function renderNotifications(){const el=document.getElementById('notifList');const badge=document.getElementById('notifBadge');const unread=S.notifications.filter(n=>!n.read).length;if(badge){badge.textContent=unread;badge.style.display=unread>0?'flex':'none'}if(!el)return;el.innerHTML=S.notifications.map(n=>`<div class="notif-item ${n.read?'':'unread'}" onclick="markRead(${n.id})"><div class="notif-icon"><i class="fas ${n.icon}"></i></div><div style="flex:1"><div style="font-weight:600;font-size:.88rem">${n.title}</div><div style="font-size:.8rem;color:var(--text-secondary)">${n.desc}</div><div style="font-size:.73rem;color:var(--text-muted);margin-top:2px">${n.time}</div></div></div>`).join('')||'<p style="text-align:center;padding:18px;color:var(--text-muted)">No notifications</p>'}
+function markRead(id){const n=S.notifications.find(x=>x.id===id);if(n)n.read=true;saveState();renderNotifications()}
+function markAllRead(){S.notifications.forEach(n=>n.read=true);saveState();renderNotifications()}
+function toggleNotifPanel(){document.getElementById('notifPanel').classList.toggle('active')}
+
+// ====================== PROFILE ======================
+function openProfileModal(){document.getElementById('pName').value=S.user.name;document.getElementById('pBio').value=S.user.bio;document.getElementById('pIG').value=S.user.social.instagram;document.getElementById('pTW').value=S.user.social.twitter;document.getElementById('pTT').value=S.user.social.tiktok;document.getElementById('pYT').value=S.user.social.youtube;openModal('profileModal')}
+function saveProfile(){S.user.name=document.getElementById('pName').value;S.user.bio=document.getElementById('pBio').value;S.user.social.instagram=document.getElementById('pIG').value;S.user.social.twitter=document.getElementById('pTW').value;S.user.social.tiktok=document.getElementById('pTT').value;S.user.social.youtube=document.getElementById('pYT').value;saveState();closeModal('profileModal');showToast('Profile saved!')}
+
+// ====================== PWA DOWNLOAD ======================
+function downloadPWAFiles(){
+  const manifest=JSON.stringify({name:'DreamTracker Pro',short_name:'DreamTracker',start_url:'./index.html',display:'standalone',background_color:'#faf9f7',theme_color:'#c9b8a4',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]},null,2);
+  const sw=`const CACHE='dreamtracker-v1';const FILES=['./index.html','./manifest.json'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('./index.html')))));`;
+  const readme=`# DreamTracker Pro — PWA Setup\n\n1. Rename your HTML file to index.html\n2. Place manifest.json and sw.js in the same folder\n3. Create icon-192.png and icon-512.png in the same folder\n4. Deploy to HTTPS (Netlify, Vercel, Cloudflare Pages)\n5. Visit your deployed URL → install prompt will appear!\n\n## Free Hosting\n- netlify.com (drag & drop)\n- vercel.com\n- pages.cloudflare.com\n- pages.github.io`;
+  [[manifest,'manifest.json','application/json'],[sw,'sw.js','application/javascript'],[readme,'README.txt','text/plain']].forEach(([content,name,type])=>{const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)});showToast('PWA files downloaded! See README.txt for setup guide.')}
+
+// ====================== GENERIC MODAL ======================
+function openGenericModal({title,fields,onSave,onDelete,data={}}){
+  document.getElementById('gModalTitle').textContent=title;
+  const form=document.getElementById('gModalForm');form.innerHTML='';
+  fields.forEach(f=>{
+    const wrap=document.createElement('div');wrap.className='form-group';
+    const lbl=document.createElement('label');lbl.className='form-label';lbl.textContent=f.label;wrap.appendChild(lbl);
+    let inp;
+    if(f.type==='select'){inp=document.createElement('select');inp.className='form-select';(f.options||[]).forEach(o=>{const opt=document.createElement('option');opt.value=o.value;opt.textContent=o.label;if(String(data[f.key])===o.value)opt.selected=true;inp.appendChild(opt)})}
+    else if(f.type==='textarea'){inp=document.createElement('textarea');inp.className='form-textarea';inp.value=data[f.key]||'';inp.placeholder=f.placeholder||''}
+    else{inp=document.createElement('input');inp.type=f.type||'text';inp.className='form-input';inp.value=data[f.key]||'';inp.placeholder=f.placeholder||''}
+    inp.id='gf_'+f.key;wrap.appendChild(inp);form.appendChild(wrap)
+  });
+  const delBtn=document.getElementById('gModalDelete');
+  if(onDelete){delBtn.style.display='block';delBtn.onclick=()=>{if(confirm('Delete this item?')){onDelete();closeModal('genericModal')}}}
+  else delBtn.style.display='none';
+  document.getElementById('gModalSave').onclick=()=>{const vals={};fields.forEach(f=>{const el=document.getElementById('gf_'+f.key);if(el)vals[f.key]=el.value});onSave(vals);closeModal('genericModal')};
+  openModal('genericModal')
+}
+
+// ====================== MODAL HELPERS ======================
+function openModal(id){const m=document.getElementById(id);if(m)m.classList.add('active');// render on open
+if(id==='warRoomModal'){renderPresaleCodes();renderPaymentMethods();renderPlatformNotes()}
+if(id==='visaModal'){renderDocs();renderVacc()}
+if(id==='memoryModal'){renderMemoryVault()}
+if(id==='mapModal'){renderMapPins()}
+if(id==='buddyModal'){renderBuddyModal()}
+if(id==='alertsModal'){renderAlerts()}
+if(id==='resaleModal'){renderResaleModal()}
+if(id==='budgetModal'){renderSavings()}
+if(id==='worldClockModal'){renderFullClock()}}
+function closeModal(id){const m=document.getElementById(id);if(m)m.classList.remove('active')}
+
+// ====================== TOAST ======================
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+// ====================== CONFETTI ======================
+function fireConfetti(){const c=document.getElementById('confettiCanvas');if(!c)return;const ctx=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;const colors=['#e8d5c4','#d4a8a8','#a8c5b5','#b8d4e3','#d4c4b0','#c9b8d4'];const particles=Array.from({length:80},()=>({x:Math.random()*c.width,y:-10,vx:(Math.random()-.5)*4,vy:Math.random()*3+2,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*7+3,rot:Math.random()*360,rs:(Math.random()-.5)*8}));function anim(){ctx.clearRect(0,0,c.width,c.height);let active=false;particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.rot+=p.rs;if(p.y<c.height){active=true;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);ctx.restore()}});if(active)requestAnimationFrame(anim)}anim()}
+
+// ====================== UTILS ======================
+function fmtDate(d){try{return new Date(d+'T00:00:00').toLocaleDateString('id-ID',{year:'numeric',month:'long',day:'numeric'})}catch{return d||'–'}}
+
+// Close panels on outside click
+window.addEventListener('click',e=>{
+  if(!e.target.closest('.notif-panel')&&!e.target.closest('.btn-icon'))document.getElementById('notifPanel')?.classList.remove('active');
+});
+
+// ====================== INIT ======================
+async function init(){
+  loadState();
+  await initDB();
+  applyTheme();
+  renderAll();
+  setInterval(updateWorldClock,1000);
+  setInterval(renderWarCountdown,1000);
+  setInterval(renderUpcomingCountdowns,60000);
+  renderWeather();
+  renderCurrencyBar();
+  renderNotifications();
+  // Fetch live rates in background
+  fetchRates();
+  // Show location if cached
+  if(S.currentLocation){const bar=document.getElementById('locationBar');if(bar)bar.innerHTML=`<div class="location-indicator"><i class="fas fa-location-dot"></i>${S.currentLocation.city}, ${S.currentLocation.country} <span style="margin-left:6px;font-size:.75rem;opacity:.7">(cached — click <i class="fas fa-location-crosshairs"></i> to refresh)</span></div>`}
+  // Register SW if possible
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>console.log('SW registered')).catch(()=>console.log('No sw.js found — download PWA files to enable offline mode'))}
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
